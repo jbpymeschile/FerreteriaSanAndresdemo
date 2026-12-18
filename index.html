@@ -249,7 +249,6 @@
       font-size: 0.85rem;
       cursor: pointer;
     }
-    .btn-agregar:disabled { background: #E5E7EB; color: #9CA3AF; cursor: not-allowed; }
 
     .control-cantidad {
       display: flex;
@@ -270,7 +269,6 @@
       font-weight: 900;
       cursor: pointer;
     }
-    .btn-cant:disabled { background: #D1D5DB; color: #6B7280; cursor: not-allowed; }
     .num-cant { font-weight: 800; font-size: 0.9rem; }
 
     /* CONTROLES MODO DUEÑO */
@@ -622,7 +620,7 @@
         <span>TOTAL REFERENCIAL</span>
         <span id="ticket-total">$0</span>
       </div>
-      <div style="font-size:0.72rem; color:#6B7280; margin-top:4px;">*Valores IVA incluido. Sujeto a confirmación de retiro/envío.</div>
+      <div style="font-size:0.72rem; color:#6B7280; margin-top:4px;">*Valores IVA incluido. <strong>Pedido sujeto a confirmar disponibilidad</strong>, retiro/envío.</div>
 
       <div id="preview-wsp" style="display:none; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:8px; padding:10px; font-size:0.78rem; white-space:pre-line; color:#14532D; margin-top:10px;"></div>
       <button class="btn-cerrar" style="background:#ECFDF5; color:#166534; border:1px solid #86EFAC;" onclick="verPreviewWhatsApp()">Ver vista previa del mensaje</button>
@@ -792,12 +790,6 @@
 
     function cambiarStock(sku, delta) {
       stockPrivado[sku] = Math.max(0, (stockPrivado[sku] || 0) + delta);
-      const enCarro = carrito.find(c => c.sku === sku);
-      if (enCarro && enCarro.cantidad > stockPrivado[sku]) {
-        enCarro.cantidad = stockPrivado[sku];
-        if (enCarro.cantidad <= 0) carrito = carrito.filter(c => c.sku !== sku);
-        actualizarBarra();
-      }
       render();
     }
 
@@ -851,12 +843,11 @@
       filtrados.forEach(p => {
         const enCarro = carrito.find(c => c.sku === p.sku);
         const cantCarro = enCarro ? enCarro.cantidad : 0;
-        const stkReal = stockPrivado[p.sku] ?? 0;
-        const disponible = stkReal - cantCarro;
 
         let etiquetaDueno = "";
         let controlesAdmin = "";
         if (modoDueno) {
+          const stkReal = stockPrivado[p.sku] ?? 0;
           let claseEstado = "est-ok";
           let textoEstado = `Disponible (${stkReal})`;
           if (stkReal <= 0) {
@@ -883,11 +874,11 @@
           <div class="control-cantidad">
             <button class="btn-cant" onclick="quitarUno('${p.sku}')">-</button>
             <span class="num-cant">${cantCarro} en lista</span>
-            <button class="btn-cant" onclick="agregar('${p.sku}')" ${disponible <= 0 ? "disabled" : ""}>+</button>
+            <button class="btn-cant" onclick="agregar('${p.sku}')">+</button>
           </div>
         ` : `
-          <button class="btn-agregar" onclick="${esCotizar ? `abrirModalMedida('${p.sku}')` : `agregar('${p.sku}')`}" ${!esCotizar && disponible <= 0 ? "disabled" : ""}>
-            ${esCotizar ? "Cotizar medida" : (disponible <= 0 ? "Sin stock" : "Agregar")}
+          <button class="btn-agregar" onclick="${esCotizar ? `abrirModalMedida('${p.sku}')` : `agregar('${p.sku}')`}">
+            ${esCotizar ? "Cotizar medida" : "Agregar"}
           </button>
         `;
 
@@ -915,15 +906,10 @@
     function agregar(sku) {
       const prod = inventario.find(p => p.sku === sku);
       const item = carrito.find(c => c.sku === sku);
-      const stkReal = stockPrivado[sku] ?? 0;
-      const actual = item ? item.cantidad : 0;
-
-      if (actual < stkReal) {
-        if (item) item.cantidad++;
-        else carrito.push({ ...prod, cantidad: 1 });
-        actualizarBarra();
-        render();
-      }
+      if (item) item.cantidad++;
+      else carrito.push({ ...prod, cantidad: 1 });
+      actualizarBarra();
+      render();
     }
 
     function quitarUno(sku) {
@@ -983,11 +969,8 @@
 
       if (isNaN(num) || num <= 0) {
         carrito = carrito.filter(c => c.sku !== sku);
-      } else if (item.precio === 0) {
-        item.cantidad = num;
       } else {
-        const stkReal = stockPrivado[sku] ?? 0;
-        item.cantidad = Math.min(num, stkReal);
+        item.cantidad = num;
       }
       actualizarBarra();
       render();
@@ -1102,7 +1085,8 @@
       });
 
       texto += `────────────────────\n*TOTAL REFERENCIAL: $${total.toLocaleString("es-CL")}*`;
-      if (hayPorCotizar) texto += `\n*Nota:* Incluye ítems por cotizar (plazo de fabricación se confirma por WhatsApp).`;
+      texto += `\n*Nota:* Pedido por confirmar disponibilidad.`;
+      if (hayPorCotizar) texto += ` Incluye ítems por cotizar (plazo de fabricación se confirma por WhatsApp).`;
       return texto;
     }
 
