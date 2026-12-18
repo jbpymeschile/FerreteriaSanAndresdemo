@@ -451,6 +451,11 @@
       margin-top: 12px;
       cursor: pointer;
     }
+    .btn-wsp:disabled {
+      background: #9CA3AF;
+      color: #F3F4F6;
+      cursor: not-allowed;
+    }
     .btn-cerrar {
       width: 100%;
       background: #E5E7EB;
@@ -519,9 +524,6 @@
     <div class="categorias">
       <button class="cat-btn activa" id="btn-cat-todas" onclick="filtrarCat('Todas', this)">Todas</button>
       <button class="cat-btn" onclick="filtrarCat('Sombreros', this)">Sombreros</button>
-      <button class="cat-btn" onclick="filtrarCat('Eléctricas', this)">Eléctricas</button>
-      <button class="cat-btn" onclick="filtrarCat('Gasfitería', this)">Gasfitería</button>
-      <button class="cat-btn" onclick="filtrarCat('Construcción', this)">Construcción</button>
       <button class="cat-btn" onclick="filtrarCat('Bazar', this)">Bazar</button>
     </div>
   </div>
@@ -597,20 +599,20 @@
       </div>
 
       <input type="text" class="campo" id="cliente-nombre" placeholder="Nombre o empresa" oninput="guardarDatosCliente()">
-      <input type="tel" class="campo" id="cliente-telefono" placeholder="Teléfono de contacto" oninput="guardarDatosCliente()">
+      <input type="tel" class="campo" id="cliente-telefono" placeholder="Teléfono de contacto (obligatorio)" oninput="guardarDatosCliente(); actualizarEstadoBotonWsp();">
 
-      <select class="campo" id="cliente-entrega" onchange="toggleDireccion(); guardarDatosCliente();">
+      <select class="campo" id="cliente-entrega" onchange="toggleDireccion(); guardarDatosCliente(); actualizarEstadoBotonWsp();">
         <option value="Retiro en tienda">Retiro en tienda</option>
         <option value="Despacho a obra / domicilio">Necesito despacho a obra / domicilio</option>
       </select>
 
-      <input type="text" class="campo" id="cliente-direccion" placeholder="Dirección o sector para el despacho" style="display:none;" oninput="guardarDatosCliente()">
+      <input type="text" class="campo" id="cliente-direccion" placeholder="Dirección o sector para el despacho (obligatorio)" style="display:none;" oninput="guardarDatosCliente(); actualizarEstadoBotonWsp();">
 
       <label class="check-row">
-        <input type="checkbox" id="cliente-factura" onchange="toggleFactura(); guardarDatosCliente();">
+        <input type="checkbox" id="cliente-factura" onchange="toggleFactura(); guardarDatosCliente(); actualizarEstadoBotonWsp();">
         Necesito factura
       </label>
-      <input type="text" class="campo" id="cliente-rut" placeholder="RUT para factura" style="display:none;" oninput="guardarDatosCliente()">
+      <input type="text" class="campo" id="cliente-rut" placeholder="RUT para factura (obligatorio)" style="display:none;" oninput="guardarDatosCliente(); actualizarEstadoBotonWsp();">
 
       <textarea class="campo" id="cliente-comentario" placeholder="Comentario opcional" oninput="guardarDatosCliente()"></textarea>
 
@@ -625,7 +627,7 @@
       <div id="preview-wsp" style="display:none; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:8px; padding:10px; font-size:0.78rem; white-space:pre-line; color:#14532D; margin-top:10px;"></div>
       <button class="btn-cerrar" style="background:#ECFDF5; color:#166534; border:1px solid #86EFAC;" onclick="verPreviewWhatsApp()">Ver vista previa del mensaje</button>
 
-      <button class="btn-wsp" onclick="enviarWhatsApp()">Enviar Pedido por WhatsApp</button>
+      <button class="btn-wsp" id="btn-enviar-wsp" onclick="enviarWhatsApp()" disabled>Enviar Pedido por WhatsApp</button>
       <button class="btn-cerrar" onclick="cerrarComprobante()">Seguir agregando</button>
     </div>
   </div>
@@ -633,8 +635,8 @@
   <script>
     const TELEFONO_CONTACTO = "56994189308";
     const PIN_DUENO = "2026";
-    // En producción esta fecha viene de la misma hoja de Google Sheets al editar un precio
-    const FECHA_ACTUALIZACION = new Date().toLocaleDateString("es-CL", { day: "2-digit", month: "2-digit" }) + " a las " + new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
+    // Fecha real de la última actualización de precios
+    const FECHA_ACTUALIZACION = "18-12-2026";
     let NOMBRE_TIENDA = "Ferretería San Andrés";
     let PREFIJO_TICKET = "FSA";
 
@@ -675,34 +677,22 @@
     const KEY_CARRITO = "jb_carrito_" + PREFIJO_TICKET.toLowerCase();
     const KEY_DATOS = "jb_datos_" + PREFIJO_TICKET.toLowerCase();
 
-    // Datos públicos del catálogo (SIN campo de stock)
+    // Solo productos reales de Ferretería San Andrés (SIN campo de stock)
     let inventario = [
       { sku: "SOM-101", nombre: "Sombrero Estufa y Combustión Galvanizado", medida: "Muchas medidas • Consultar", cat: "Sombreros", precio: 0, imagen: "img/sombrerogalvanizado.png.jpg", tags: "sombrero gorro chino estufa combustion lenta zinc galvanizado canon chimenea" },
       { sku: "SOM-102", nombre: "Sombrero Estufa y Combustión Negro", medida: "Muchas medidas • Consultar", cat: "Sombreros", precio: 0, imagen: "img/sombreronegro.png.jpg", tags: "sombrero negro estufa combustion lenta canon chimenea antiviento" },
       { sku: "SOM-103", nombre: "Sombrero Estufa y Combustión Acero Inox.", medida: "Muchas medidas • Consultar", cat: "Sombreros", precio: 0, imagen: "img/sombreroinox.png.jpg", tags: "sombrero acero inoxidable estufa combustion lenta canon chimenea" },
       { sku: "SOM-104", nombre: "Codo Galvanizado para Cañón", medida: "Varias medidas • Consultar", cat: "Sombreros", precio: 0, imagen: "img/codogalvanizado.png.jpg", tags: "codo galvanizado zinc canon estufa combustion chimenea" },
-      { sku: "BAZ-201", nombre: "Caja Pilas AAA (60 un.)", medida: "R03 1.5V • UM-4 • Oferta (antes $5.900)", cat: "Bazar", precio: 4900, imagen: "img/pilas.png.jpg", tags: "pilas aaa caja 60 electronica bazar control" },
-      { sku: "ELE-201", nombre: "Esmeril Angular 4 1/2\"", medida: "850W • 220V • Disco 115mm", cat: "Eléctricas", precio: 42990, imagen: "img/esmeril.png", tags: "esmeril galletera amoladora disco corte" },
-      { sku: "ELE-202", nombre: "Taladro Percutor 13mm", medida: "650W • Mandril metálico", cat: "Eléctricas", precio: 100500, imagen: "img/taladro.png", tags: "taladro broca percutor" },
-      { sku: "GAS-301", nombre: "Codo PVC Sanitario 90°", medida: "110mm • Gris", cat: "Gasfitería", precio: 1890, imagen: "img/codo-pvc.png", tags: "codo pvc tubo desague alcantarillado" },
-      { sku: "GAS-302", nombre: "Llave Bola Paso Rápido", medida: "1/2 pulgada • Bronce", cat: "Gasfitería", precio: 4500, imagen: "img/llave-paso.png", tags: "llave paso agua bronce gasfiteria" },
-      { sku: "CON-401", nombre: "Tornillo Volcanita Punta Fina", medida: "6 x 1 1/4\" • Caja 500 un.", cat: "Construcción", precio: 5200, imagen: "img/tornillo.png", tags: "tornillo volcanita yeso carton caja" },
-      { sku: "CON-402", nombre: "Disco Corte Metal Fino", medida: "4 1/2\" x 1mm • Acero", cat: "Construcción", precio: 1100, imagen: "img/disco-corte.png", tags: "disco corte fierro metal galletera" }
+      { sku: "BAZ-201", nombre: "Caja Pilas AAA (60 un.)", medida: "R03 1.5V • UM-4 • Oferta (antes $5.900)", cat: "Bazar", precio: 4900, imagen: "img/pilas.png.jpg", tags: "pilas aaa caja 60 electronica bazar control" }
     ];
 
-    // Solo para demo de Modo Dueño (en producción debe venir de hoja/API privada, no pública)
+    // Solo para demo de Modo Dueño (en producción viene de hoja/API privada)
     let stockPrivado = {
       "SOM-101": 10,
       "SOM-102": 8,
       "SOM-103": 5,
       "SOM-104": 15,
-      "BAZ-201": 12,
-      "ELE-201": 4,
-      "ELE-202": 0,
-      "GAS-301": 35,
-      "GAS-302": 2,
-      "CON-401": 12,
-      "CON-402": 0
+      "BAZ-201": 12
     };
 
     let categoriaActual = "Todas";
@@ -801,6 +791,28 @@
     function toggleFactura() {
       const quiereFactura = document.getElementById("cliente-factura").checked;
       document.getElementById("cliente-rut").style.display = quiereFactura ? "block" : "none";
+    }
+
+    function formularioCompleto() {
+      const telefono = document.getElementById("cliente-telefono").value.trim();
+      const esDespacho = document.getElementById("cliente-entrega").value.includes("Despacho");
+      const direccion = document.getElementById("cliente-direccion").value.trim();
+      const quiereFactura = document.getElementById("cliente-factura").checked;
+      const rut = document.getElementById("cliente-rut").value.trim();
+
+      if (!telefono) return false;
+      if (esDespacho && !direccion) return false;
+      if (quiereFactura && !rut) return false;
+      return true;
+    }
+
+    function actualizarEstadoBotonWsp() {
+      const btn = document.getElementById("btn-enviar-wsp");
+      if (!btn) return;
+      btn.disabled = !formularioCompleto();
+      if (btn.disabled) {
+        document.getElementById("preview-wsp").style.display = "none";
+      }
     }
 
     function filtrarCat(cat, btn) {
@@ -1043,6 +1055,7 @@
       document.getElementById("ticket-update").innerText = "Precios actualizados el " + FECHA_ACTUALIZACION;
       document.getElementById("preview-wsp").style.display = "none";
       dibujarListaTicket();
+      actualizarEstadoBotonWsp();
       document.getElementById("modal-ticket").style.display = "block";
     }
 
@@ -1052,7 +1065,7 @@
 
     function armarMensajeWhatsApp() {
       const nombre = document.getElementById("cliente-nombre").value.trim() || "Cliente";
-      const telefono = document.getElementById("cliente-telefono").value.trim() || "(Sin indicar)";
+      const telefono = document.getElementById("cliente-telefono").value.trim();
       const entrega = document.getElementById("cliente-entrega").value;
       const esDespacho = entrega.includes("Despacho");
       const direccion = document.getElementById("cliente-direccion").value.trim();
@@ -1068,8 +1081,8 @@
       texto += `*Cliente:* ${nombre}\n`;
       texto += `*Teléfono:* ${telefono}\n`;
       texto += `*Modalidad:* ${entrega}\n`;
-      if (esDespacho) texto += `*Dirección/Sector:* ${direccion || "(Falta indicar)"}\n`;
-      texto += quiereFactura ? `*Documento:* Factura (RUT: ${rut || "(Falta indicar)"})\n` : `*Documento:* Boleta\n`;
+      if (esDespacho) texto += `*Dirección/Sector:* ${direccion}\n`;
+      texto += quiereFactura ? `*Documento:* Factura (RUT: ${rut})\n` : `*Documento:* Boleta\n`;
       if (comentario) texto += `*Comentario:* ${comentario}\n`;
       texto += `────────────────────\n*Detalle de productos:*\n`;
 
@@ -1091,35 +1104,17 @@
     }
 
     function verPreviewWhatsApp() {
+      if (!formularioCompleto()) {
+        alert("Completa tu teléfono y, si elegiste despacho o factura, tu dirección y RUT.");
+        return;
+      }
       const box = document.getElementById("preview-wsp");
       box.innerText = armarMensajeWhatsApp();
       box.style.display = "block";
     }
 
     function enviarWhatsApp() {
-      const telefono = document.getElementById("cliente-telefono").value.trim();
-      const entrega = document.getElementById("cliente-entrega").value;
-      const esDespacho = entrega.includes("Despacho");
-      const direccion = document.getElementById("cliente-direccion").value.trim();
-      const quiereFactura = document.getElementById("cliente-factura").checked;
-      const rut = document.getElementById("cliente-rut").value.trim();
-
-      if (!telefono) {
-        alert("Por favor ingresa tu teléfono de contacto.");
-        document.getElementById("cliente-telefono").focus();
-        return;
-      }
-      if (esDespacho && !direccion) {
-        alert("Por favor indica la dirección o sector para el despacho.");
-        document.getElementById("cliente-direccion").focus();
-        return;
-      }
-      if (quiereFactura && !rut) {
-        alert("Por favor ingresa el RUT para emitir la factura.");
-        document.getElementById("cliente-rut").focus();
-        return;
-      }
-
+      if (!formularioCompleto()) return;
       window.open(`https://wa.me/${TELEFONO_CONTACTO}?text=${encodeURIComponent(armarMensajeWhatsApp())}`, "_blank");
     }
 
