@@ -19,10 +19,18 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--fondo); color: var(--texto); width: 100%; padding-bottom: 100px; }
+    
+    body { 
+      background: var(--fondo); 
+      color: var(--texto); 
+      width: 100%;
+      padding-bottom: 100px; 
+    }
 
+    /* 1. ENCABEZADO BLANCO ESTILO JUMBO (SOLO LOGO HORIZONTAL) */
     header {
       background: var(--blanco);
+      color: var(--texto);
       padding: 10px 16px 12px;
       position: sticky;
       top: 0;
@@ -30,66 +38,196 @@
       border-bottom: 1px solid #E5E7EB;
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
-    .header-inner { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .logo-horizontal { height: 54px; max-width: 230px; width: auto; object-fit: contain; display: block; }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-top { 
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      gap: 12px;
+    }
+    .marca { 
+      display: flex; 
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
+    .logo-horizontal {
+      height: 54px;
+      max-width: 230px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
 
     .btn-admin {
-      background: #F9FAFB; color: var(--secundario); border: 1.5px solid var(--secundario);
-      padding: 6px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+      background: #F9FAFB;
+      color: var(--secundario);
+      border: 1.5px solid var(--secundario);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .btn-admin.activo { background: var(--secundario); color: var(--blanco); }
 
-    .buscador-wrap { width: 100%; }
+    /* Buscador estilo Jumbo redondeado */
+    .buscador-wrap {
+      position: relative;
+      width: 100%;
+    }
     .buscador {
-      width: 100%; padding: 10px 16px; border-radius: 24px;
-      border: 1.5px solid #D1D5DB; background: #F9FAFB; font-size: 0.92rem; outline: none;
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 24px;
+      border: 1.5px solid #D1D5DB;
+      background: #F9FAFB;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s;
     }
-    .buscador:focus { border-color: var(--primario); background: var(--blanco); }
+    .buscador:focus {
+      border-color: var(--primario);
+      background: var(--blanco);
+    }
 
-    .franja-ubicacion { background: #FEF2F2; border-bottom: 1px solid #FECACA; }
+    /* 2. FRANJA RÁPIDA DE UBICACIÓN / ENTREGA */
+    .franja-ubicacion {
+      background: #FEF2F2;
+      border-bottom: 1px solid #FECACA;
+      width: 100%;
+    }
     .franja-ubicacion-inner {
-      max-width: 1320px; margin: 0 auto; padding: 9px 16px;
-      display: flex; align-items: center; justify-content: space-between;
-      text-decoration: none; color: var(--secundario); font-size: 0.82rem; font-weight: 700;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: var(--secundario);
+      font-size: 0.82rem;
+      font-weight: 700;
     }
-    .franja-ubicacion-inner span.pin { display: inline-flex; align-items: center; gap: 6px; }
-    .icono-pin { width: 15px; height: 15px; object-fit: contain; }
-    .flecha { color: var(--primario); font-weight: 900; font-size: 1rem; }
+    .franja-ubicacion-inner span.pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icono-pin {
+      width: 15px;
+      height: 15px;
+      object-fit: contain;
+      display: block;
+    }
+    .franja-ubicacion-inner span.flecha {
+      color: var(--primario);
+      font-weight: 900;
+      font-size: 1rem;
+    }
 
-    .categorias-bar { background: var(--blanco); border-bottom: 1px solid #E5E7EB; }
-    .categorias { max-width: 1320px; margin: 0 auto; display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; }
+    /* 3. CATEGORÍAS HORIZONTALES */
+    .categorias-bar {
+      background: var(--blanco);
+      border-bottom: 1px solid #E5E7EB;
+      width: 100%;
+    }
+    .categorias {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px;
+    }
     .cat-btn {
-      padding: 7px 14px; border-radius: 20px; border: 1px solid #D1D5DB;
-      background: var(--blanco); color: var(--texto); font-size: 0.82rem; font-weight: 700;
-      white-space: nowrap; cursor: pointer;
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid #D1D5DB;
+      background: var(--blanco);
+      color: var(--texto);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
     }
     .cat-btn.activa { background: var(--primario); border-color: var(--primario); color: var(--blanco); }
 
+    /* 4. GRILLA RESPONSIVA AUTOMÁTICA */
     .contenedor { padding: 14px 16px; max-width: 1320px; margin: 0 auto; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-
-    .sin-resultados {
-      grid-column: 1 / -1; background: var(--blanco); border: 1px solid #E5E7EB;
-      border-radius: 12px; padding: 32px 20px; text-align: center;
+    .grid { 
+      display: grid; 
+      grid-template-columns: repeat(2, 1fr); 
+      gap: 12px; 
     }
+
+    /* MENSAJE CUANDO NO HAY RESULTADOS DE BÚSQUEDA */
+    .sin-resultados {
+      grid-column: 1 / -1;
+      background: var(--blanco);
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 32px 20px;
+      text-align: center;
+    }
+    .sin-resultados h3 { font-size: 1rem; color: var(--secundario); margin-bottom: 6px; }
+    .sin-resultados p { font-size: 0.85rem; color: var(--gris); margin-bottom: 14px; }
     .btn-limpiar-busqueda {
-      background: var(--primario); color: var(--blanco); border: none;
-      padding: 9px 18px; border-radius: 8px; font-weight: 800; cursor: pointer; margin-top: 10px;
+      background: var(--primario);
+      color: var(--blanco);
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
 
     .card {
-      background: var(--blanco); border-radius: 12px; padding: 10px;
-      border: 1px solid #E5E7EB; display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--blanco);
+      border-radius: 12px;
+      padding: 10px;
+      border: 1px solid #E5E7EB;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
+
     .foto-box {
-      position: relative; width: 100%; height: 130px; background: #F9FAFB;
-      border: 1px solid #F3F4F6; border-radius: 8px; display: flex; align-items: center;
-      justify-content: center; padding: 6px; margin-bottom: 8px; overflow: hidden;
+      position: relative;
+      width: 100%;
+      height: 125px;
+      background: #F9FAFB;
+      border: 1px solid #F3F4F6;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      margin-bottom: 8px;
+      overflow: hidden;
     }
     .foto-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
-    .estado { position: absolute; top: 6px; right: 6px; font-size: 0.64rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; }
+    /* ETIQUETAS DE ESTADO (SOLO VISIBLES EN MODO DUEÑO) */
+    .estado {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
     .est-ok { background: #DCFCE7; color: var(--verde); }
     .est-poco { background: #FFEDD5; color: var(--naranja); }
     .est-no { background: #FEE2E2; color: var(--rojo); }
@@ -97,59 +235,134 @@
     .sku-tag { font-size: 0.68rem; color: var(--gris); font-weight: 700; margin-bottom: 2px; }
     .card h3 { font-size: 0.9rem; font-weight: 700; line-height: 1.25; margin-bottom: 4px; }
     .medida { font-size: 0.75rem; color: var(--gris); margin-bottom: 8px; }
-    .precio { font-size: 1.05rem; font-weight: 800; color: var(--secundario); margin-bottom: 8px; }
+    .precio { font-size: 1.08rem; font-weight: 800; color: var(--secundario); margin-bottom: 8px; }
 
-    .btn-agregar, .btn-cotizar-medida {
-      width: 100%; padding: 9px; border: none; border-radius: 8px;
-      font-weight: 800; font-size: 0.85rem; cursor: pointer;
+    /* BOTÓN AGREGAR Y CONTROLES */
+    .btn-agregar {
+      width: 100%;
+      padding: 9px;
+      background: var(--primario);
+      color: var(--blanco);
+      border: none;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
-    .btn-agregar { background: var(--primario); color: var(--blanco); }
-    .btn-cotizar-medida { background: var(--secundario); color: var(--blanco); }
-    .btn-agregar:disabled, .btn-cotizar-medida:disabled { background: #E5E7EB; color: #9CA3AF; cursor: not-allowed; }
+    .btn-agregar:disabled { background: #E5E7EB; color: #9CA3AF; cursor: not-allowed; }
 
     .control-cantidad {
-      display: flex; align-items: center; justify-content: space-between;
-      background: var(--secundario); color: var(--blanco); border-radius: 8px; overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--secundario);
+      color: var(--blanco);
+      border-radius: 8px;
+      overflow: hidden;
     }
     .btn-cant {
-      background: var(--primario); color: var(--blanco); border: none;
-      width: 34px; height: 34px; font-size: 1.1rem; font-weight: 900; cursor: pointer;
+      background: var(--primario);
+      color: var(--blanco);
+      border: none;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
     }
     .btn-cant:disabled { background: #D1D5DB; color: #6B7280; cursor: not-allowed; }
-    .num-cant { font-weight: 800; font-size: 0.88rem; }
+    .num-cant { font-weight: 800; font-size: 0.9rem; }
 
+    /* CONTROLES MODO DUEÑO */
     .panel-dueno-card {
-      margin-top: 8px; padding-top: 8px; border-top: 1px dashed #CBD5E1;
-      display: flex; gap: 4px; align-items: center; justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #CBD5E1;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      justify-content: space-between;
     }
     .btn-mini { padding: 4px 8px; border: 1px solid #CBD5E1; background: #F8FAFC; border-radius: 4px; font-weight: 800; cursor: pointer; }
 
+    /* 5. INFORMACIÓN PRÁCTICA DEL LOCAL (PIE) */
     .info-wrap { padding: 0 16px; max-width: 1320px; margin: 16px auto; }
-    .info-local { background: var(--blanco); padding: 16px; border-radius: 12px; border: 1px solid #E5E7EB; }
+    .info-local {
+      background: var(--blanco);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #E5E7EB;
+    }
     .info-local h2 { font-size: 0.98rem; color: var(--secundario); margin-bottom: 8px; }
     .info-local p { font-size: 0.85rem; color: #374151; margin-bottom: 6px; }
     .btn-mapa {
-      display: inline-block; background: var(--secundario); color: var(--blanco);
-      text-decoration: none; padding: 10px 18px; border-radius: 8px;
-      font-weight: 700; font-size: 0.85rem; margin-top: 8px;
+      display: inline-block;
+      text-align: center;
+      background: var(--secundario);
+      color: var(--blanco);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-top: 8px;
     }
-    .footer-jb { text-align: center; font-size: 0.72rem; color: var(--gris); padding: 14px 16px 4px; }
+    .footer-jb {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--gris);
+      padding: 14px 16px 4px;
+    }
     .footer-jb a { color: var(--secundario); font-weight: 700; text-decoration: none; }
 
+    /* 6. BARRA INFERIOR FIJA */
     .barra-inferior {
-      position: fixed; bottom: 0; left: 0; right: 0; background: var(--secundario);
-      color: var(--blanco); padding: 10px 16px; z-index: 30; box-shadow: 0 -2px 10px rgba(0,0,0,0.18);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: var(--secundario);
+      color: var(--blanco);
+      padding: 10px 16px;
+      z-index: 30;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.18);
     }
-    .barra-inner { max-width: 1320px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .barra-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
     .btn-cotizar {
-      background: var(--primario); color: var(--blanco); border: none;
-      padding: 10px 18px; border-radius: 8px; font-weight: 800; font-size: 0.9rem; cursor: pointer;
+      background: var(--primario);
+      color: var(--blanco);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
 
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 50; padding: 16px; overflow-y: auto; }
+    /* 7. MODALES (PIN, MEDIDA Y COMPROBANTE COMPLETO) */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 50;
+      padding: 16px;
+      overflow-y: auto;
+    }
     .ticket {
-      background: var(--blanco); max-width: 460px; margin: 20px auto;
-      border-radius: 12px; padding: 20px; border-top: 6px solid var(--primario);
+      background: var(--blanco);
+      max-width: 460px;
+      margin: 20px auto;
+      border-radius: 12px;
+      padding: 20px;
+      border-top: 6px solid var(--primario);
     }
     .ticket-header { text-align: center; border-bottom: 1px dashed #CBD5E1; padding-bottom: 12px; margin-bottom: 12px; }
     .codigo-pedido { font-size: 1.35rem; font-weight: 900; color: var(--secundario); letter-spacing: 1px; }
@@ -158,43 +371,124 @@
     textarea.campo { resize: vertical; min-height: 58px; font-family: inherit; }
 
     .check-row {
-      display: flex; align-items: center; gap: 8px; font-size: 0.88rem;
-      font-weight: 700; color: var(--secundario); margin-bottom: 8px; cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--secundario);
+      margin-bottom: 8px;
+      cursor: pointer;
     }
     .check-row input { width: 17px; height: 17px; accent-color: var(--secundario); }
 
-    .linea-item { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; padding: 10px 0; border-bottom: 1px solid #F3F4F6; }
-    .linea-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .linea-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .qty-editor { display: inline-flex; align-items: center; border: 1px solid #CBD5E1; border-radius: 6px; overflow: hidden; background: #F8FAFC; }
-    .qty-btn { background: var(--primario); color: var(--blanco); border: none; width: 28px; height: 28px; font-weight: 900; cursor: pointer; }
-    .qty-input { width: 46px; height: 28px; border: none; text-align: center; font-weight: 800; outline: none; background: var(--blanco); }
-    .btn-quitar { background: #FEE2E2; color: var(--rojo); border: none; padding: 4px 8px; border-radius: 4px; font-weight: 800; cursor: pointer; }
+    .linea-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      padding: 10px 0;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    .linea-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .linea-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-editor {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #F8FAFC;
+    }
+    .qty-btn {
+      background: var(--primario);
+      color: var(--blanco);
+      border: none;
+      width: 28px;
+      height: 28px;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .qty-input {
+      width: 46px;
+      height: 28px;
+      border: none;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      outline: none;
+      background: var(--blanco);
+    }
 
+    .btn-quitar {
+      background: #FEE2E2;
+      color: var(--rojo);
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
     .btn-wsp {
-      width: 100%; background: #16A34A; color: #fff; border: none; padding: 12px;
-      border-radius: 8px; font-weight: 800; font-size: 0.95rem; margin-top: 10px; cursor: pointer;
-    }
-    .btn-preview {
-      width: 100%; background: #F3F4F6; color: var(--secundario); border: 1.5px solid var(--secundario);
-      padding: 9px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; margin-top: 8px; cursor: pointer;
-    }
-    .preview-box {
-      display: none; margin-top: 8px; background: #F8FAFC; border: 1px solid #CBD5E1;
-      border-radius: 8px; padding: 10px; font-size: 0.78rem; white-space: pre-wrap; color: #1F2937;
+      width: 100%;
+      background: #16A34A;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-top: 12px;
+      cursor: pointer;
     }
     .btn-cerrar {
-      width: 100%; background: #E5E7EB; color: #111; border: none; padding: 9px;
-      border-radius: 8px; font-weight: 700; margin-top: 8px; cursor: pointer;
+      width: 100%;
+      background: #E5E7EB;
+      color: #111;
+      border: none;
+      padding: 9px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin-top: 8px;
+      cursor: pointer;
     }
 
-    @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .foto-box { height: 145px; }
+      .logo-horizontal { height: 60px; max-width: 260px; }
+    }
+
     @media (min-width: 960px) {
-      .header-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .header-top { flex-shrink: 0; gap: 16px; }
       .buscador-wrap { max-width: 480px; }
       .grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .foto-box { height: 160px; }
+      .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
     }
-    @media (min-width: 1280px) { .grid { grid-template-columns: repeat(5, 1fr); gap: 18px; } }
+
+    @media (min-width: 1280px) {
+      .grid { grid-template-columns: repeat(5, 1fr); gap: 18px; }
+      .buscador-wrap { max-width: 560px; }
+    }
   </style>
 </head>
 <body>
@@ -202,17 +496,19 @@
   <header>
     <div class="header-inner">
       <div class="header-top">
-        <img src="img/logoandres.png.jpg" alt="Ferretería San Andrés" class="logo-horizontal" id="logo-img">
+        <div class="marca">
+          <img src="img/logoandres.png.jpg" alt="Ferretería San Andrés" class="logo-horizontal" id="logo-img">
+        </div>
         <button class="btn-admin" id="btn-modo-dueno" onclick="solicitarAccesoDueno()">🔒 Modo Dueño</button>
       </div>
       <div class="buscador-wrap">
-        <input type="text" class="buscador" id="buscador" placeholder="Busca sombreros, codos, medidas o SKU..." onkeyup="render()">
+        <input type="text" class="buscador" id="buscador" placeholder="Busca herramientas, medidas o SKU..." onkeyup="render()">
       </div>
     </div>
   </header>
 
   <div class="franja-ubicacion">
-    <a class="franja-ubicacion-inner" id="link-mapa-top" href="https://www.google.com/maps/search/?api=1&query=Ferreteria+San+Andres+Puerto+Montt" target="_blank" rel="noopener">
+    <a class="franja-ubicacion-inner" id="link-mapa-top" href="https://share.google/hiMvPlTISuiGKRsjR" target="_blank" rel="noopener">
       <span class="pin">
         <img src="img/ubicacion.png" alt="Ubicación" class="icono-pin">
         Retiro en local o despacho • <u>Cómo llegar</u>
@@ -225,6 +521,9 @@
     <div class="categorias">
       <button class="cat-btn activa" id="btn-cat-todas" onclick="filtrarCat('Todas', this)">Todas</button>
       <button class="cat-btn" onclick="filtrarCat('Sombreros', this)">Sombreros</button>
+      <button class="cat-btn" onclick="filtrarCat('Eléctricas', this)">Eléctricas</button>
+      <button class="cat-btn" onclick="filtrarCat('Gasfitería', this)">Gasfitería</button>
+      <button class="cat-btn" onclick="filtrarCat('Construcción', this)">Construcción</button>
       <button class="cat-btn" onclick="filtrarCat('Bazar', this)">Bazar</button>
     </div>
   </div>
@@ -236,12 +535,12 @@
   <div class="info-wrap">
     <div class="info-local" id="ubicacion">
       <h2>Información del Local</h2>
-      <p><strong>Horario:</strong> Confirmar horario real con el dueño (Lun–Vie / Sáb–Dom).</p>
-      <p><strong>Logística:</strong> Estacionamiento frente al local y despacho en la zona (confirmar cobertura).</p>
-      <a class="btn-mapa" id="link-mapa-bottom" href="https://www.google.com/maps/search/?api=1&query=Ferreteria+San+Andres+Puerto+Montt" target="_blank" rel="noopener">Cómo llegar (Abrir en Google Maps)</a>
+      <p><strong>Horario:</strong> Lunes a Viernes 09:00 a 19:00 hrs | Sábados y Domingo 09:00 a 18:00 hrs.</p>
+      <p><strong>Logística:</strong> Estacionamiento frente al local para cargar materiales. Despacho disponible en la zona.</p>
+      <a class="btn-mapa" id="link-mapa-bottom" href="https://share.google/hiMvPlTISuiGKRsjR" target="_blank" rel="noopener">Cómo llegar (Abrir en Google Maps)</a>
     </div>
     <div class="footer-jb">
-      Catálogo digital por <a href="https://wa.me/56994189308?text=Hola%20JB%20Pymes%20Chile!%20Vi%20el%20cat%C3%A1logo%20y%20me%20interesa%20uno%20para%20mi%20local." target="_blank" rel="noopener">JB Pymes Chile</a>
+      Catálogo digital por <a href="https://wa.me/56997769119?text=Hola%20JB%20Pymes%20Chile!%20Vi%20el%20cat%C3%A1logo%20y%20me%20interesa%20uno%20para%20mi%20local." target="_blank" rel="noopener">JB Pymes Chile</a>
     </div>
   </div>
 
@@ -249,7 +548,7 @@
     <div class="barra-inner">
       <div>
         <div style="font-size:0.75rem; color:#E5E7EB;">Lista de cotización (<span id="total-items">0</span>)</div>
-        <div style="font-size:1.2rem; font-weight:800; color:#FACC15;" id="total-plata">$0</div>
+        <div style="font-size:1.25rem; font-weight:800; color:#FACC15;" id="total-plata">$0</div>
       </div>
       <button class="btn-cotizar" onclick="abrirComprobante()">Ver Ticket / Pedir</button>
     </div>
@@ -260,27 +559,31 @@
     <div class="ticket" style="max-width:340px; text-align:center;">
       <div class="ticket-header">
         <div style="font-size:0.75rem; color:#6B7280; font-weight:700;">ACCESO PRIVADO</div>
-        <div class="codigo-pedido" style="font-size:1.15rem;">Inventario Interno</div>
+        <div class="codigo-pedido" style="font-size:1.15rem;" id="titulo-pin">Inventario Interno</div>
       </div>
-      <p style="font-size:0.85rem; color:#374151; margin-bottom:12px;">Ingresa tu código para ver y ajustar unidades:</p>
+      <p style="font-size:0.85rem; color:#374151; margin-bottom:12px;">Ingresa tu código para ver etiquetas y unidades exactas:</p>
       <input type="password" inputmode="numeric" maxlength="6" class="campo" id="input-pin" placeholder="Código PIN" style="text-align:center; font-size:1.1rem; font-weight:800; letter-spacing:3px;" onkeyup="if(event.key==='Enter') validarPin()">
       <div id="pin-error" style="color:var(--rojo); font-size:0.78rem; font-weight:700; margin-bottom:8px; display:none;">Código incorrecto</div>
-      <button class="btn-wsp" style="background:var(--secundario);" onclick="validarPin()">Entrar</button>
+      <button class="btn-wsp" style="background:var(--secundario); margin-top:4px;" onclick="validarPin()">Entrar</button>
       <button class="btn-cerrar" onclick="cerrarModalPin()">Cancelar</button>
     </div>
   </div>
 
   <!-- MODAL COTIZAR MEDIDA -->
   <div class="modal" id="modal-medida">
-    <div class="ticket" style="max-width:380px;">
+    <div class="ticket" style="max-width:360px;">
       <div class="ticket-header">
         <div style="font-size:0.75rem; color:#6B7280; font-weight:700;">COTIZACIÓN A MEDIDA</div>
         <div class="codigo-pedido" style="font-size:1.05rem;" id="medida-titulo">Producto</div>
       </div>
-      <p style="font-size:0.82rem; color:#374151; margin-bottom:10px;">Indica el <strong>largo, ancho o diámetro</strong> que necesitas. <em>Plazo de fabricación: se confirma por WhatsApp.</em></p>
-      <input type="text" class="campo" id="input-medida-detalle" placeholder="Ej: 6 pulgadas, 150 cm x 40 cm...">
-      <input type="number" min="1" value="1" class="campo" id="input-medida-cant" placeholder="Cantidad">
-      <button class="btn-wsp" style="background:var(--secundario);" onclick="confirmarMedida()">Agregar como "Por cotizar"</button>
+      <p style="font-size:0.82rem; color:#374151; margin-bottom:10px;">
+        Indica el <strong>diámetro, largo o ancho</strong> que necesitas (ej. 6 pulgadas, 1,20 m):
+      </p>
+      <input type="text" class="campo" id="input-medida" placeholder="Ej: 6 pulgadas / 1,20 m" onkeyup="if(event.key==='Enter') confirmarMedida()">
+      <div style="font-size:0.75rem; color:#6B7280; margin-bottom:10px;">
+        *Plazo de fabricación: <strong>se confirma por WhatsApp</strong>.
+      </div>
+      <button class="btn-wsp" style="background:var(--primario); margin-top:4px;" onclick="confirmarMedida()">Agregar al ticket (Por cotizar)</button>
       <button class="btn-cerrar" onclick="cerrarModalMedida()">Cancelar</button>
     </div>
   </div>
@@ -315,16 +618,14 @@
 
       <div id="ticket-lista" style="margin: 10px 0;"></div>
 
-      <div style="display:flex; justify-content:space-between; font-weight:900; font-size:1.05rem; padding-top:8px; border-top:2px solid var(--secundario);">
+      <div style="display:flex; justify-content:space-between; font-weight:900; font-size:1.1rem; padding-top:8px; border-top:2px solid var(--secundario);">
         <span>TOTAL REFERENCIAL</span>
         <span id="ticket-total">$0</span>
       </div>
-      <div style="font-size:0.72rem; color:#6B7280; margin-top:4px;" id="ticket-nota">
-        *Los ítems a medida salen "Por cotizar" y no suman $0 al total. Plazo de fabricación: se confirma por WhatsApp.
-      </div>
+      <div style="font-size:0.72rem; color:#6B7280; margin-top:4px;">*Valores IVA incluido. Sujeto a confirmación de retiro/envío.</div>
 
-      <button class="btn-preview" onclick="togglePreview()">Ver vista previa del mensaje de WhatsApp</button>
-      <div class="preview-box" id="preview-wsp"></div>
+      <div id="preview-wsp" style="display:none; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:8px; padding:10px; font-size:0.78rem; white-space:pre-line; color:#14532D; margin-top:10px;"></div>
+      <button class="btn-cerrar" style="background:#ECFDF5; color:#166534; border:1px solid #86EFAC;" onclick="verPreviewWhatsApp()">Ver vista previa del mensaje</button>
 
       <button class="btn-wsp" onclick="enviarWhatsApp()">Enviar Pedido por WhatsApp</button>
       <button class="btn-cerrar" onclick="cerrarComprobante()">Seguir agregando</button>
@@ -334,38 +635,93 @@
   <script>
     const TELEFONO_CONTACTO = "56994189308";
     const PIN_DUENO = "2026";
-    // Cuando conectes Google Sheets, reemplaza esta línea por la celda de última modificación de la hoja
-    const FECHA_ACTUALIZACION = new Date().toLocaleDateString("es-CL") + " a las " + new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
+    // En producción esta fecha viene de la misma hoja de Google Sheets al editar un precio
+    const FECHA_ACTUALIZACION = new Date().toLocaleDateString("es-CL", { day: "2-digit", month: "2-digit" }) + " a las " + new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
     let NOMBRE_TIENDA = "Ferretería San Andrés";
     let PREFIJO_TICKET = "FSA";
 
-    // SOLO productos reales (sin relleno de otras demos)
+    (function aplicarParametrosURL() {
+      const params = new URLSearchParams(window.location.search);
+      const nombreUrl = params.get("nombre");
+      const temaUrl = params.get("tema");
+      const logoUrl = params.get("logo");
+
+      if (logoUrl) {
+        document.getElementById("logo-img").src = logoUrl;
+      }
+
+      if (nombreUrl) {
+        NOMBRE_TIENDA = nombreUrl;
+        document.title = nombreUrl + " - Catálogo";
+        document.getElementById("titulo-pin").innerText = "Inventario Interno " + nombreUrl;
+        PREFIJO_TICKET = nombreUrl.split(" ").slice(0, 3).map(p => p[0]).join("").toUpperCase();
+        const queryMapa = encodeURIComponent(nombreUrl + " Puerto Montt");
+        document.getElementById("link-mapa-top").href = `https://www.google.com/maps/search/?api=1&query=${queryMapa}`;
+        document.getElementById("link-mapa-bottom").href = `https://www.google.com/maps/search/?api=1&query=${queryMapa}`;
+      }
+
+      const paletas = {
+        rojo:    { primario: "#DC2626", secundario: "#05337A" },
+        verde:   { primario: "#15803D", secundario: "#1E293B" },
+        naranja: { primario: "#EA580C", secundario: "#1E293B" },
+        azul:    { primario: "#05337A", secundario: "#D97706" }
+      };
+
+      if (temaUrl && paletas[temaUrl]) {
+        document.documentElement.style.setProperty("--primario", paletas[temaUrl].primario);
+        document.documentElement.style.setProperty("--secundario", paletas[temaUrl].secundario);
+      }
+    })();
+
+    // Claves únicas por tienda (Camaleón-safe)
+    const KEY_CARRITO = "jb_carrito_" + PREFIJO_TICKET.toLowerCase();
+    const KEY_DATOS = "jb_datos_" + PREFIJO_TICKET.toLowerCase();
+
+    // Datos públicos del catálogo (SIN campo de stock)
     let inventario = [
-      { sku: "SOM-101", nombre: "Sombrero Estufa y Combustión Galvanizado", medida: "A medida • Largo / ancho / diámetro", cat: "Sombreros", precio: 0, imagen: "img/sombrerogalvanizado.png.jpg", tags: "sombrero gorro chino estufa combustion lenta zinc galvanizado canon chimenea" },
-      { sku: "SOM-102", nombre: "Sombrero Estufa y Combustión Negro", medida: "A medida • Largo / ancho / diámetro", cat: "Sombreros", precio: 0, imagen: "img/sombreronegro.png.jpg", tags: "sombrero negro estufa combustion lenta canon chimenea antiviento" },
-      { sku: "SOM-103", nombre: "Sombrero Estufa y Combustión Acero Inox.", medida: "A medida • Largo / ancho / diámetro", cat: "Sombreros", precio: 0, imagen: "img/sombreroinox.png.jpg", tags: "sombrero acero inoxidable estufa combustion lenta canon chimenea" },
-      { sku: "SOM-104", nombre: "Codo Galvanizado para Cañón", medida: "A medida • Varias medidas", cat: "Sombreros", precio: 0, imagen: "img/codogalvanizado.png.jpg", tags: "codo galvanizado zinc canon estufa combustion chimenea" },
-      { sku: "BAZ-201", nombre: "Caja Pilas AAA (60 un.)", medida: "R03 1.5V • UM-4 • Oferta (antes $5.900)", cat: "Bazar", precio: 4900, imagen: "img/pilas.png.jpg", tags: "pilas aaa caja 60 electronica bazar control" }
+      { sku: "SOM-101", nombre: "Sombrero Estufa y Combustión Galvanizado", medida: "Muchas medidas • Consultar", cat: "Sombreros", precio: 0, imagen: "img/sombrerogalvanizado.png.jpg", tags: "sombrero gorro chino estufa combustion lenta zinc galvanizado canon chimenea" },
+      { sku: "SOM-102", nombre: "Sombrero Estufa y Combustión Negro", medida: "Muchas medidas • Consultar", cat: "Sombreros", precio: 0, imagen: "img/sombreronegro.png.jpg", tags: "sombrero negro estufa combustion lenta canon chimenea antiviento" },
+      { sku: "SOM-103", nombre: "Sombrero Estufa y Combustión Acero Inox.", medida: "Muchas medidas • Consultar", cat: "Sombreros", precio: 0, imagen: "img/sombreroinox.png.jpg", tags: "sombrero acero inoxidable estufa combustion lenta canon chimenea" },
+      { sku: "SOM-104", nombre: "Codo Galvanizado para Cañón", medida: "Varias medidas • Consultar", cat: "Sombreros", precio: 0, imagen: "img/codogalvanizado.png.jpg", tags: "codo galvanizado zinc canon estufa combustion chimenea" },
+      { sku: "BAZ-201", nombre: "Caja Pilas AAA (60 un.)", medida: "R03 1.5V • UM-4 • Oferta (antes $5.900)", cat: "Bazar", precio: 4900, imagen: "img/pilas.png.jpg", tags: "pilas aaa caja 60 electronica bazar control" },
+      { sku: "ELE-201", nombre: "Esmeril Angular 4 1/2\"", medida: "850W • 220V • Disco 115mm", cat: "Eléctricas", precio: 42990, imagen: "img/esmeril.png", tags: "esmeril galletera amoladora disco corte" },
+      { sku: "ELE-202", nombre: "Taladro Percutor 13mm", medida: "650W • Mandril metálico", cat: "Eléctricas", precio: 100500, imagen: "img/taladro.png", tags: "taladro broca percutor" },
+      { sku: "GAS-301", nombre: "Codo PVC Sanitario 90°", medida: "110mm • Gris", cat: "Gasfitería", precio: 1890, imagen: "img/codo-pvc.png", tags: "codo pvc tubo desague alcantarillado" },
+      { sku: "GAS-302", nombre: "Llave Bola Paso Rápido", medida: "1/2 pulgada • Bronce", cat: "Gasfitería", precio: 4500, imagen: "img/llave-paso.png", tags: "llave paso agua bronce gasfiteria" },
+      { sku: "CON-401", nombre: "Tornillo Volcanita Punta Fina", medida: "6 x 1 1/4\" • Caja 500 un.", cat: "Construcción", precio: 5200, imagen: "img/tornillo.png", tags: "tornillo volcanita yeso carton caja" },
+      { sku: "CON-402", nombre: "Disco Corte Metal Fino", medida: "4 1/2\" x 1mm • Acero", cat: "Construcción", precio: 1100, imagen: "img/disco-corte.png", tags: "disco corte fierro metal galletera" }
     ];
 
+    // Solo para demo de Modo Dueño (en producción debe venir de hoja/API privada, no pública)
     let stockPrivado = {
       "SOM-101": 10,
       "SOM-102": 8,
       "SOM-103": 5,
       "SOM-104": 15,
-      "BAZ-201": 12
+      "BAZ-201": 12,
+      "ELE-201": 4,
+      "ELE-202": 0,
+      "GAS-301": 35,
+      "GAS-302": 2,
+      "CON-401": 12,
+      "CON-402": 0
     };
 
-    const KEY_CARRITO = "jb_carrito_" + PREFIJO_TICKET.toLowerCase();
-    const KEY_DATOS = "jb_datos_" + PREFIJO_TICKET.toLowerCase();
     let categoriaActual = "Todas";
     let carrito = [];
-    try { carrito = JSON.parse(localStorage.getItem(KEY_CARRITO)) || []; } catch (e) { carrito = []; }
+    try {
+      carrito = JSON.parse(localStorage.getItem(KEY_CARRITO)) || [];
+    } catch (e) {
+      carrito = [];
+    }
     let modoDueno = false;
     let codigoActual = "";
     let skuMedidaActual = "";
 
-    function guardarCarrito() { localStorage.setItem(KEY_CARRITO, JSON.stringify(carrito)); }
+    function guardarCarrito() {
+      localStorage.setItem(KEY_CARRITO, JSON.stringify(carrito));
+    }
+
     function guardarDatosCliente() {
       const datos = {
         nombre: document.getElementById("cliente-nombre").value,
@@ -381,15 +737,15 @@
 
     function cargarDatosCliente() {
       try {
-        const d = JSON.parse(localStorage.getItem(KEY_DATOS));
-        if (!d) return;
-        document.getElementById("cliente-nombre").value = d.nombre || "";
-        document.getElementById("cliente-telefono").value = d.telefono || "";
-        document.getElementById("cliente-entrega").value = d.entrega || "Retiro en tienda";
-        document.getElementById("cliente-direccion").value = d.direccion || "";
-        document.getElementById("cliente-factura").checked = !!d.factura;
-        document.getElementById("cliente-rut").value = d.rut || "";
-        document.getElementById("cliente-comentario").value = d.comentario || "";
+        const datos = JSON.parse(localStorage.getItem(KEY_DATOS));
+        if (!datos) return;
+        document.getElementById("cliente-nombre").value = datos.nombre || "";
+        document.getElementById("cliente-telefono").value = datos.telefono || "";
+        document.getElementById("cliente-entrega").value = datos.entrega || "Retiro en tienda";
+        document.getElementById("cliente-direccion").value = datos.direccion || "";
+        document.getElementById("cliente-factura").checked = !!datos.factura;
+        document.getElementById("cliente-rut").value = datos.rut || "";
+        document.getElementById("cliente-comentario").value = datos.comentario || "";
         toggleDireccion();
         toggleFactura();
       } catch (e) {}
@@ -397,9 +753,9 @@
 
     function generarCodigo() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let r = "";
-      for (let i = 0; i < 4; i++) r += chars[Math.floor(Math.random() * chars.length)];
-      return PREFIJO_TICKET + "-" + r;
+      let rand = "";
+      for (let i = 0; i < 4; i++) rand += chars[Math.floor(Math.random() * chars.length)];
+      return PREFIJO_TICKET + "-" + rand;
     }
 
     function solicitarAccesoDueno() {
@@ -430,10 +786,18 @@
       }
     }
 
-    function cerrarModalPin() { document.getElementById("modal-pin").style.display = "none"; }
+    function cerrarModalPin() {
+      document.getElementById("modal-pin").style.display = "none";
+    }
 
     function cambiarStock(sku, delta) {
       stockPrivado[sku] = Math.max(0, (stockPrivado[sku] || 0) + delta);
+      const enCarro = carrito.find(c => c.sku === sku);
+      if (enCarro && enCarro.cantidad > stockPrivado[sku]) {
+        enCarro.cantidad = stockPrivado[sku];
+        if (enCarro.cantidad <= 0) carrito = carrito.filter(c => c.sku !== sku);
+        actualizarBarra();
+      }
       render();
     }
 
@@ -443,7 +807,8 @@
     }
 
     function toggleFactura() {
-      document.getElementById("cliente-rut").style.display = document.getElementById("cliente-factura").checked ? "block" : "none";
+      const quiereFactura = document.getElementById("cliente-factura").checked;
+      document.getElementById("cliente-rut").style.display = quiereFactura ? "block" : "none";
     }
 
     function filtrarCat(cat, btn) {
@@ -458,44 +823,12 @@
       filtrarCat("Todas", document.getElementById("btn-cat-todas"));
     }
 
-    function abrirModalMedida(sku) {
-      const prod = inventario.find(p => p.sku === sku);
-      skuMedidaActual = sku;
-      document.getElementById("medida-titulo").innerText = prod.nombre;
-      document.getElementById("input-medida-detalle").value = "";
-      document.getElementById("input-medida-cant").value = 1;
-      document.getElementById("modal-medida").style.display = "block";
-      setTimeout(() => document.getElementById("input-medida-detalle").focus(), 100);
-    }
-
-    function cerrarModalMedida() { document.getElementById("modal-medida").style.display = "none"; }
-
-    function confirmarMedida() {
-      const detalle = document.getElementById("input-medida-detalle").value.trim();
-      const cant = Math.max(1, parseInt(document.getElementById("input-medida-cant").value, 10) || 1);
-      if (!detalle) {
-        alert("Escribe el largo, ancho o diámetro para cotizar.");
-        return;
-      }
-      const prod = inventario.find(p => p.sku === skuMedidaActual);
-      const idUnico = prod.sku + "|" + detalle.toLowerCase();
-      const existente = carrito.find(c => c.idUnico === idUnico);
-      if (existente) existente.cantidad += cant;
-      else carrito.push({ ...prod, idUnico, medidaCliente: detalle, cantidad: cant });
-      cerrarModalMedida();
-      actualizarBarra();
-      render();
-    }
-
     function render() {
       const texto = document.getElementById("buscador").value.toLowerCase().trim();
       const grilla = document.getElementById("grilla");
       grilla.innerHTML = "";
 
       const filtrados = inventario.filter(p => {
-        const stkReal = stockPrivado[p.sku] ?? 0;
-        // Cliente normal NO ve productos sin stock (protege frente a la competencia)
-        if (!modoDueno && p.precio > 0 && stkReal <= 0) return false;
         const coincideCat = categoriaActual === "Todas" || p.cat === categoriaActual;
         const coincideTexto = p.nombre.toLowerCase().includes(texto) ||
                               p.sku.toLowerCase().includes(texto) ||
@@ -508,24 +841,32 @@
         grilla.innerHTML = `
           <div class="sin-resultados">
             <h3>No encontramos productos disponibles</h3>
-            <p>${texto ? `No hay coincidencias para "<strong>${texto}</strong>".` : "No hay productos en esta categoría."}</p>
+            <p>${texto ? `No hay coincidencias para "<strong>${texto}</strong>".` : "No hay productos cargados en esta categoría por ahora."} Consúltanos por WhatsApp o vuelve al catálogo completo.</p>
             <button class="btn-limpiar-busqueda" onclick="limpiarBusqueda()">Ver todos los productos</button>
-          </div>`;
+          </div>
+        `;
         return;
       }
 
       filtrados.forEach(p => {
-        const stkReal = stockPrivado[p.sku] ?? 0;
-        const esMedida = p.precio === 0;
-        const enCarro = !esMedida ? carrito.find(c => c.sku === p.sku && !c.medidaCliente) : null;
+        const enCarro = carrito.find(c => c.sku === p.sku);
         const cantCarro = enCarro ? enCarro.cantidad : 0;
+        const stkReal = stockPrivado[p.sku] ?? 0;
+        const disponible = stkReal - cantCarro;
 
         let etiquetaDueno = "";
         let controlesAdmin = "";
         if (modoDueno) {
-          let clase = stkReal <= 0 ? "est-no" : (stkReal <= 3 ? "est-poco" : "est-ok");
-          let txt = stkReal <= 0 ? "Agotado" : (stkReal <= 3 ? `Pocas (${stkReal})` : `Disponible (${stkReal})`);
-          etiquetaDueno = `<span class="estado ${clase}">${txt}</span>`;
+          let claseEstado = "est-ok";
+          let textoEstado = `Disponible (${stkReal})`;
+          if (stkReal <= 0) {
+            claseEstado = "est-no";
+            textoEstado = "Agotado";
+          } else if (stkReal <= 3) {
+            claseEstado = "est-poco";
+            textoEstado = `Pocas unidades (${stkReal})`;
+          }
+          etiquetaDueno = `<span class="estado ${claseEstado}">${textoEstado}</span>`;
           controlesAdmin = `
             <div class="panel-dueno-card">
               <span style="font-size:0.7rem; font-weight:700; color:var(--secundario);">Stock: ${stkReal}</span>
@@ -533,22 +874,22 @@
                 <button class="btn-mini" onclick="cambiarStock('${p.sku}', -1)">-</button>
                 <button class="btn-mini" onclick="cambiarStock('${p.sku}', 1)">+</button>
               </div>
-            </div>`;
+            </div>
+          `;
         }
 
-        let botonAccion = "";
-        if (esMedida) {
-          botonAccion = `<button class="btn-cotizar-medida" onclick="abrirModalMedida('${p.sku}')">Cotizar medida</button>`;
-        } else if (cantCarro > 0) {
-          botonAccion = `
-            <div class="control-cantidad">
-              <button class="btn-cant" onclick="quitarUno('${p.sku}')">-</button>
-              <span class="num-cant">${cantCarro} en lista</span>
-              <button class="btn-cant" onclick="agregar('${p.sku}')" ${stkReal - cantCarro <= 0 ? "disabled" : ""}>+</button>
-            </div>`;
-        } else {
-          botonAccion = `<button class="btn-agregar" onclick="agregar('${p.sku}')" ${stkReal <= 0 ? "disabled" : ""}>${stkReal <= 0 ? "Agotado (Admin)" : "Agregar"}</button>`;
-        }
+        const esCotizar = p.precio === 0;
+        const botonAccion = cantCarro > 0 && !esCotizar ? `
+          <div class="control-cantidad">
+            <button class="btn-cant" onclick="quitarUno('${p.sku}')">-</button>
+            <span class="num-cant">${cantCarro} en lista</span>
+            <button class="btn-cant" onclick="agregar('${p.sku}')" ${disponible <= 0 ? "disabled" : ""}>+</button>
+          </div>
+        ` : `
+          <button class="btn-agregar" onclick="${esCotizar ? `abrirModalMedida('${p.sku}')` : `agregar('${p.sku}')`}" ${!esCotizar && disponible <= 0 ? "disabled" : ""}>
+            ${esCotizar ? "Cotizar medida" : (disponible <= 0 ? "Sin stock" : "Agregar")}
+          </button>
+        `;
 
         grilla.innerHTML += `
           <div class="card">
@@ -562,44 +903,91 @@
               <div class="medida">${p.medida}</div>
             </div>
             <div>
-              <div class="precio">${esMedida ? "Por cotizar" : "$" + p.precio.toLocaleString("es-CL")}</div>
+              <div class="precio">${p.precio > 0 ? "$" + p.precio.toLocaleString("es-CL") : "Por cotizar"}</div>
               ${botonAccion}
               ${controlesAdmin}
             </div>
-          </div>`;
+          </div>
+        `;
       });
     }
 
     function agregar(sku) {
       const prod = inventario.find(p => p.sku === sku);
-      const item = carrito.find(c => c.sku === sku && !c.medidaCliente);
+      const item = carrito.find(c => c.sku === sku);
       const stkReal = stockPrivado[sku] ?? 0;
-      if ((item ? item.cantidad : 0) < stkReal) {
+      const actual = item ? item.cantidad : 0;
+
+      if (actual < stkReal) {
         if (item) item.cantidad++;
-        else carrito.push({ ...prod, idUnico: prod.sku, cantidad: 1 });
+        else carrito.push({ ...prod, cantidad: 1 });
         actualizarBarra();
         render();
       }
     }
 
     function quitarUno(sku) {
-      const item = carrito.find(c => c.sku === sku && !c.medidaCliente);
+      const item = carrito.find(c => c.sku === sku);
       if (item) {
         item.cantidad--;
-        if (item.cantidad <= 0) carrito = carrito.filter(c => c.idUnico !== item.idUnico);
+        if (item.cantidad <= 0) carrito = carrito.filter(c => c.sku !== sku);
         actualizarBarra();
         render();
       }
     }
 
-    function fijarCantidadTicket(idUnico, valor) {
-      const num = parseInt(valor, 10);
-      const item = carrito.find(c => c.idUnico === idUnico);
-      if (!item) return;
-      if (isNaN(num) || num <= 0) {
-        carrito = carrito.filter(c => c.idUnico !== idUnico);
+    function abrirModalMedida(sku) {
+      const prod = inventario.find(p => p.sku === sku);
+      if (!prod) return;
+      skuMedidaActual = sku;
+      document.getElementById("medida-titulo").innerText = prod.nombre;
+      document.getElementById("input-medida").value = "";
+      document.getElementById("modal-medida").style.display = "block";
+      setTimeout(() => document.getElementById("input-medida").focus(), 100);
+    }
+
+    function cerrarModalMedida() {
+      document.getElementById("modal-medida").style.display = "none";
+    }
+
+    function confirmarMedida() {
+      const medidaTexto = document.getElementById("input-medida").value.trim();
+      if (!medidaTexto) {
+        alert("Escribe el diámetro, largo o ancho que necesitas.");
+        return;
+      }
+      const prod = inventario.find(p => p.sku === skuMedidaActual);
+      const idUnico = prod.sku + "_" + medidaTexto.replace(/\s+/g, "-").toUpperCase();
+      const existente = carrito.find(c => c.sku === idUnico);
+
+      if (existente) {
+        existente.cantidad++;
       } else {
-        item.cantidad = item.precio > 0 ? Math.min(num, stockPrivado[item.sku] ?? 99) : num;
+        carrito.push({
+          ...prod,
+          sku: idUnico,
+          medida: `Medida solicitada: ${medidaTexto} • Plazo: se confirma por WhatsApp`,
+          cantidad: 1,
+          precio: 0
+        });
+      }
+      cerrarModalMedida();
+      actualizarBarra();
+      render();
+    }
+
+    function fijarCantidadTicket(sku, valor) {
+      const num = parseInt(valor, 10);
+      const item = carrito.find(c => c.sku === sku);
+      if (!item) return;
+
+      if (isNaN(num) || num <= 0) {
+        carrito = carrito.filter(c => c.sku !== sku);
+      } else if (item.precio === 0) {
+        item.cantidad = num;
+      } else {
+        const stkReal = stockPrivado[sku] ?? 0;
+        item.cantidad = Math.min(num, stkReal);
       }
       actualizarBarra();
       render();
@@ -607,13 +995,14 @@
       else dibujarListaTicket();
     }
 
-    function cambiarCantidadTicket(idUnico, delta) {
-      const item = carrito.find(c => c.idUnico === idUnico);
-      if (item) fijarCantidadTicket(idUnico, item.cantidad + delta);
+    function cambiarCantidadTicket(sku, delta) {
+      const item = carrito.find(c => c.sku === sku);
+      if (!item) return;
+      fijarCantidadTicket(sku, item.cantidad + delta);
     }
 
-    function eliminarDelTicket(idUnico) {
-      carrito = carrito.filter(c => c.idUnico !== idUnico);
+    function eliminarDelTicket(sku) {
+      carrito = carrito.filter(c => c.sku !== sku);
       actualizarBarra();
       render();
       if (carrito.length === 0) cerrarComprobante();
@@ -621,103 +1010,50 @@
     }
 
     function actualizarBarra() {
-      let cant = 0, total = 0, hayPorCotizar = false;
-      carrito.forEach(i => {
-        cant += i.cantidad;
-        if (i.precio > 0) total += i.precio * i.cantidad;
-        else hayPorCotizar = true;
-      });
+      let cant = 0, total = 0;
+      carrito.forEach(i => { cant += i.cantidad; total += i.precio * i.cantidad; });
       document.getElementById("total-items").innerText = cant;
-      document.getElementById("total-plata").innerText = hayPorCotizar && total === 0 ? "Por cotizar" : ("$" + total.toLocaleString("es-CL") + (hayPorCotizar ? " + por cotizar" : ""));
+      document.getElementById("total-plata").innerText = "$" + total.toLocaleString("es-CL");
       guardarCarrito();
     }
 
     function dibujarListaTicket() {
       const lista = document.getElementById("ticket-lista");
       lista.innerHTML = "";
-      let total = 0, hayPorCotizar = false;
+      let total = 0;
 
       carrito.forEach(i => {
-        const esMedida = i.precio === 0;
         const sub = i.precio * i.cantidad;
-        if (esMedida) hayPorCotizar = true;
-        else total += sub;
-
+        total += sub;
         lista.innerHTML += `
           <div class="linea-item">
             <div class="linea-top">
               <div style="flex:1;">
                 <strong>[${i.sku}] ${i.nombre}</strong>
-                <div style="font-size:0.75rem; color:#6B7280;">
-                  ${esMedida ? `Medida: <strong>${i.medidaCliente}</strong> • Plazo: se confirma por WhatsApp` : `${i.medida} • $${i.precio.toLocaleString("es-CL")} c/u`}
-                </div>
+                <div style="font-size:0.75rem; color:#6B7280;">${i.medida} • ${i.precio > 0 ? "$" + i.precio.toLocaleString("es-CL") + " c/u" : "Por cotizar"}</div>
               </div>
-              <button class="btn-quitar" onclick="eliminarDelTicket('${i.idUnico}')">✕</button>
+              <button class="btn-quitar" onclick="eliminarDelTicket('${i.sku}')" title="Quitar producto">✕</button>
             </div>
             <div class="linea-bottom">
               <div class="qty-editor">
-                <button class="qty-btn" onclick="cambiarCantidadTicket('${i.idUnico}', -1)">−</button>
-                <input class="qty-input" type="number" min="1" value="${i.cantidad}" onchange="fijarCantidadTicket('${i.idUnico}', this.value)">
-                <button class="qty-btn" onclick="cambiarCantidadTicket('${i.idUnico}', 1)">+</button>
+                <button class="qty-btn" onclick="cambiarCantidadTicket('${i.sku}', -1)">−</button>
+                <input class="qty-input" type="number" min="1" value="${i.cantidad}" onchange="fijarCantidadTicket('${i.sku}', this.value)">
+                <button class="qty-btn" onclick="cambiarCantidadTicket('${i.sku}', 1)">+</button>
               </div>
-              <div style="font-weight:800; color:var(--secundario);">${esMedida ? "Por cotizar" : "$" + sub.toLocaleString("es-CL")}</div>
+              <div style="font-weight:800; color:var(--secundario);">${i.precio > 0 ? "$" + sub.toLocaleString("es-CL") : "Por cotizar"}</div>
             </div>
-          </div>`;
+          </div>
+        `;
       });
 
-      document.getElementById("ticket-total").innerText = hayPorCotizar && total === 0 ? "Por cotizar" : ("$" + total.toLocaleString("es-CL") + (hayPorCotizar ? " + por cotizar" : ""));
-    }
-
-    function construirMensajeWhatsApp() {
-      const nombre = document.getElementById("cliente-nombre").value.trim() || "Cliente";
-      const telefono = document.getElementById("cliente-telefono").value.trim() || "(sin teléfono)";
-      const entrega = document.getElementById("cliente-entrega").value;
-      const esDespacho = entrega.includes("Despacho");
-      const direccion = document.getElementById("cliente-direccion").value.trim() || "(falta dirección)";
-      const quiereFactura = document.getElementById("cliente-factura").checked;
-      const rut = document.getElementById("cliente-rut").value.trim() || "(falta RUT)";
-      const comentario = document.getElementById("cliente-comentario").value.trim();
-
-      let total = 0, hayPorCotizar = false;
-      let txt = `*PEDIDO ${codigoActual} - ${NOMBRE_TIENDA}*\n`;
-      txt += `Precios actualizados: ${FECHA_ACTUALIZACION}\n`;
-      txt += `────────────────────\n`;
-      txt += `*Cliente:* ${nombre}\n`;
-      txt += `*Teléfono:* ${telefono}\n`;
-      txt += `*Modalidad:* ${entrega}\n`;
-      if (esDespacho) txt += `*Dirección/Sector:* ${direccion}\n`;
-      txt += `*Documento:* ${quiereFactura ? "Factura (RUT: " + rut + ")" : "Boleta"}\n`;
-      if (comentario) txt += `*Comentario:* ${comentario}\n`;
-      txt += `────────────────────\n*Detalle:*\n`;
-
-      carrito.forEach(i => {
-        if (i.precio === 0) {
-          hayPorCotizar = true;
-          txt += `• ${i.cantidad}x ${i.nombre} [${i.sku}] — Medida: ${i.medidaCliente} (*Por cotizar* | Plazo: se confirma por WhatsApp)\n`;
-        } else {
-          const sub = i.precio * i.cantidad;
-          total += sub;
-          txt += `• ${i.cantidad}x ${i.nombre} [${i.sku}] — $${sub.toLocaleString("es-CL")}\n`;
-        }
-      });
-
-      txt += `────────────────────\n`;
-      txt += `*TOTAL REFERENCIAL:* ${hayPorCotizar && total === 0 ? "Por cotizar" : ("$" + total.toLocaleString("es-CL") + (hayPorCotizar ? " + ítems por cotizar" : ""))}`;
-      return txt;
-    }
-
-    function togglePreview() {
-      const box = document.getElementById("preview-wsp");
-      if (box.style.display === "block") {
-        box.style.display = "none";
-      } else {
-        box.innerText = construirMensajeWhatsApp();
-        box.style.display = "block";
-      }
+      document.getElementById("ticket-total").innerText = "$" + total.toLocaleString("es-CL");
     }
 
     function abrirComprobante() {
-      if (carrito.length === 0) { alert("Agrega al menos un producto primero."); return; }
+      if (carrito.length === 0) {
+        alert("Agrega al menos un material a la lista primero.");
+        return;
+      }
       codigoActual = generarCodigo();
       document.getElementById("ticket-codigo").innerText = codigoActual;
       document.getElementById("ticket-fecha").innerText = "Emitido el " + new Date().toLocaleString("es-CL");
@@ -727,20 +1063,80 @@
       document.getElementById("modal-ticket").style.display = "block";
     }
 
-    function cerrarComprobante() { document.getElementById("modal-ticket").style.display = "none"; }
+    function cerrarComprobante() {
+      document.getElementById("modal-ticket").style.display = "none";
+    }
+
+    function armarMensajeWhatsApp() {
+      const nombre = document.getElementById("cliente-nombre").value.trim() || "Cliente";
+      const telefono = document.getElementById("cliente-telefono").value.trim() || "(Sin indicar)";
+      const entrega = document.getElementById("cliente-entrega").value;
+      const esDespacho = entrega.includes("Despacho");
+      const direccion = document.getElementById("cliente-direccion").value.trim();
+      const quiereFactura = document.getElementById("cliente-factura").checked;
+      const rut = document.getElementById("cliente-rut").value.trim();
+      const comentario = document.getElementById("cliente-comentario").value.trim();
+
+      let total = 0;
+      let hayPorCotizar = false;
+      let texto = `*PEDIDO ${codigoActual} - ${NOMBRE_TIENDA}*\n`;
+      texto += `Precios actualizados: ${FECHA_ACTUALIZACION}\n`;
+      texto += `────────────────────\n`;
+      texto += `*Cliente:* ${nombre}\n`;
+      texto += `*Teléfono:* ${telefono}\n`;
+      texto += `*Modalidad:* ${entrega}\n`;
+      if (esDespacho) texto += `*Dirección/Sector:* ${direccion || "(Falta indicar)"}\n`;
+      texto += quiereFactura ? `*Documento:* Factura (RUT: ${rut || "(Falta indicar)"})\n` : `*Documento:* Boleta\n`;
+      if (comentario) texto += `*Comentario:* ${comentario}\n`;
+      texto += `────────────────────\n*Detalle de productos:*\n`;
+
+      carrito.forEach(i => {
+        if (i.precio > 0) {
+          const sub = i.precio * i.cantidad;
+          total += sub;
+          texto += `• ${i.cantidad}x ${i.nombre} (${i.medida}) [${i.sku}] — $${sub.toLocaleString("es-CL")}\n`;
+        } else {
+          hayPorCotizar = true;
+          texto += `• ${i.cantidad}x ${i.nombre} (${i.medida}) [${i.sku}] — Por cotizar\n`;
+        }
+      });
+
+      texto += `────────────────────\n*TOTAL REFERENCIAL: $${total.toLocaleString("es-CL")}*`;
+      if (hayPorCotizar) texto += `\n*Nota:* Incluye ítems por cotizar (plazo de fabricación se confirma por WhatsApp).`;
+      return texto;
+    }
+
+    function verPreviewWhatsApp() {
+      const box = document.getElementById("preview-wsp");
+      box.innerText = armarMensajeWhatsApp();
+      box.style.display = "block";
+    }
 
     function enviarWhatsApp() {
       const telefono = document.getElementById("cliente-telefono").value.trim();
-      const esDespacho = document.getElementById("cliente-entrega").value.includes("Despacho");
+      const entrega = document.getElementById("cliente-entrega").value;
+      const esDespacho = entrega.includes("Despacho");
       const direccion = document.getElementById("cliente-direccion").value.trim();
       const quiereFactura = document.getElementById("cliente-factura").checked;
       const rut = document.getElementById("cliente-rut").value.trim();
 
-      if (!telefono) { alert("Por favor ingresa tu teléfono de contacto."); document.getElementById("cliente-telefono").focus(); return; }
-      if (esDespacho && !direccion) { alert("Por favor indica la dirección o sector para el despacho."); document.getElementById("cliente-direccion").focus(); return; }
-      if (quiereFactura && !rut) { alert("Por favor ingresa el RUT para la factura."); document.getElementById("cliente-rut").focus(); return; }
+      if (!telefono) {
+        alert("Por favor ingresa tu teléfono de contacto.");
+        document.getElementById("cliente-telefono").focus();
+        return;
+      }
+      if (esDespacho && !direccion) {
+        alert("Por favor indica la dirección o sector para el despacho.");
+        document.getElementById("cliente-direccion").focus();
+        return;
+      }
+      if (quiereFactura && !rut) {
+        alert("Por favor ingresa el RUT para emitir la factura.");
+        document.getElementById("cliente-rut").focus();
+        return;
+      }
 
-      window.open(`https://wa.me/${TELEFONO_CONTACTO}?text=${encodeURIComponent(construirMensajeWhatsApp())}`, "_blank");
+      window.open(`https://wa.me/${TELEFONO_CONTACTO}?text=${encodeURIComponent(armarMensajeWhatsApp())}`, "_blank");
     }
 
     cargarDatosCliente();
