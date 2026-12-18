@@ -249,6 +249,7 @@
       font-size: 0.85rem;
       cursor: pointer;
     }
+    .btn-agregar:disabled { background: #E5E7EB; color: #9CA3AF; cursor: not-allowed; }
 
     .control-cantidad {
       display: flex;
@@ -269,6 +270,7 @@
       font-weight: 900;
       cursor: pointer;
     }
+    .btn-cant:disabled { background: #D1D5DB; color: #6B7280; cursor: not-allowed; }
     .num-cant { font-weight: 800; font-size: 0.9rem; }
 
     /* CONTROLES MODO DUEÑO */
@@ -766,6 +768,12 @@
 
     function cambiarStock(sku, delta) {
       stockPrivado[sku] = Math.max(0, (stockPrivado[sku] || 0) + delta);
+      const enCarro = carrito.find(c => c.sku === sku);
+      if (enCarro && enCarro.cantidad > stockPrivado[sku]) {
+        enCarro.cantidad = stockPrivado[sku];
+        if (enCarro.cantidad <= 0) carrito = carrito.filter(c => c.sku !== sku);
+        actualizarBarra();
+      }
       render();
     }
 
@@ -819,24 +827,25 @@
       filtrados.forEach(p => {
         const enCarro = carrito.find(c => c.sku === p.sku);
         const cantCarro = enCarro ? enCarro.cantidad : 0;
+        const stkReal = stockPrivado[p.sku] ?? 0;
+        const disponible = stkReal - cantCarro;
 
         let etiquetaDueno = "";
         let controlesAdmin = "";
         if (modoDueno) {
-          const stk = stockPrivado[p.sku] ?? 0;
           let claseEstado = "est-ok";
-          let textoEstado = `Disponible (${stk})`;
-          if (stk <= 0) {
+          let textoEstado = `Disponible (${stkReal})`;
+          if (stkReal <= 0) {
             claseEstado = "est-no";
             textoEstado = "Agotado";
-          } else if (stk <= 3) {
+          } else if (stkReal <= 3) {
             claseEstado = "est-poco";
-            textoEstado = `Pocas unidades (${stk})`;
+            textoEstado = `Pocas unidades (${stkReal})`;
           }
           etiquetaDueno = `<span class="estado ${claseEstado}">${textoEstado}</span>`;
           controlesAdmin = `
             <div class="panel-dueno-card">
-              <span style="font-size:0.7rem; font-weight:700; color:var(--secundario);">Stock: ${stk}</span>
+              <span style="font-size:0.7rem; font-weight:700; color:var(--secundario);">Stock: ${stkReal}</span>
               <div>
                 <button class="btn-mini" onclick="cambiarStock('${p.sku}', -1)">-</button>
                 <button class="btn-mini" onclick="cambiarStock('${p.sku}', 1)">+</button>
@@ -849,10 +858,12 @@
           <div class="control-cantidad">
             <button class="btn-cant" onclick="quitarUno('${p.sku}')">-</button>
             <span class="num-cant">${cantCarro} en lista</span>
-            <button class="btn-cant" onclick="agregar('${p.sku}')">+</button>
+            <button class="btn-cant" onclick="agregar('${p.sku}')" ${disponible <= 0 ? "disabled" : ""}>+</button>
           </div>
         ` : `
-          <button class="btn-agregar" onclick="agregar('${p.sku}')">Agregar</button>
+          <button class="btn-agregar" onclick="agregar('${p.sku}')" ${disponible <= 0 ? "disabled" : ""}>
+            ${disponible <= 0 ? "Sin stock" : "Agregar"}
+          </button>
         `;
 
         grilla.innerHTML += `
@@ -879,10 +890,15 @@
     function agregar(sku) {
       const prod = inventario.find(p => p.sku === sku);
       const item = carrito.find(c => c.sku === sku);
-      if (item) item.cantidad++;
-      else carrito.push({ ...prod, cantidad: 1 });
-      actualizarBarra();
-      render();
+      const stkReal = stockPrivado[sku] ?? 0;
+      const actual = item ? item.cantidad : 0;
+
+      if (actual < stkReal) {
+        if (item) item.cantidad++;
+        else carrito.push({ ...prod, cantidad: 1 });
+        actualizarBarra();
+        render();
+      }
     }
 
     function quitarUno(sku) {
@@ -899,10 +915,12 @@
       const num = parseInt(valor, 10);
       const item = carrito.find(c => c.sku === sku);
       if (!item) return;
+      const stkReal = stockPrivado[sku] ?? 0;
+
       if (isNaN(num) || num <= 0) {
         carrito = carrito.filter(c => c.sku !== sku);
       } else {
-        item.cantidad = num;
+        item.cantidad = Math.min(num, stkReal);
       }
       actualizarBarra();
       render();
