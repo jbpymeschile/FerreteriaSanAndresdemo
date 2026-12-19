@@ -1189,7 +1189,7 @@
 
     function verPreviewWhatsApp() {
       if (!formularioCompleto()) {
-        alert("Revisa que tu teléfono tenga 9 dígitos (ej: 997769119) y, si elegiste despacho o factura, tu dirección y RUT válido.");
+        alert("Revisa que tu teléfono tenga 9 dígitos (ej: 997469789) y, si elegiste despacho o factura, tu dirección y RUT válido.");
         return;
       }
       const box = document.getElementById("preview-wsp");
@@ -1199,7 +1199,7 @@
 
     function enviarWhatsApp() {
       if (!formularioCompleto()) return;
-      window.open(`https://wa.me/${TELEFONO_CONTACTO}?text=${encodeURIComponent(armarMensajeWhatsApp())}`, "_blank");
+      window.open(`https://wa.me/${ 56981544333}?text=${encodeURIComponent(armarMensajeWhatsApp())}`, "_blank");
     }
 
     cargarDatosCliente();
