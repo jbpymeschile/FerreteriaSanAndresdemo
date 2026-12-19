@@ -790,6 +790,14 @@
       return dv === dvCalculado;
     }
 
+    function formatearRutChileno(rut) {
+      const limpio = limpiarRut(rut);
+      if (limpio.length < 2) return rut;
+      const cuerpo = limpio.slice(0, -1);
+      const dv = limpio.slice(-1);
+      return cuerpo.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "-" + dv;
+    }
+
     function formatearTelefonoChileno(tel) {
       const digitos = tel.replace(/\D/g, "");
       if (digitos.length === 9 && digitos.startsWith("9")) {
@@ -1106,8 +1114,8 @@
           <div class="linea-item">
             <div class="linea-top">
               <div style="flex:1;">
-                <strong>[${i.sku}] ${i.nombre}</strong>
-                <div style="font-size:0.75rem; color:#6B7280;">${i.medida} • ${i.precio > 0 ? "$" + i.precio.toLocaleString("es-CL") + " c/u" : "POR COTIZAR"}</div>
+                <strong>${i.precio > 0 ? `[${i.sku}] ${i.nombre}` : `${i.nombre} — ${i.medida}`}</strong>
+                <div style="font-size:0.75rem; color:#6B7280;">${i.precio > 0 ? `${i.medida} • $${i.precio.toLocaleString("es-CL")} c/u` : "POR COTIZAR"}</div>
               </div>
               <button class="btn-quitar" onclick="eliminarDelTicket('${i.sku}')" title="Quitar producto">✕</button>
             </div>
@@ -1166,7 +1174,7 @@
       texto += `*Teléfono:* ${telFormateado}\n`;
       texto += `*Modalidad:* ${entrega}\n`;
       if (esDespacho) texto += `*Dirección/Sector:* ${direccion}\n`;
-      texto += quiereFactura ? `*Documento:* Factura (RUT: ${rut})\n` : `*Documento:* Boleta\n`;
+      texto += quiereFactura ? `*Documento:* Factura (RUT: ${formatearRutChileno(rut)})\n` : `*Documento:* Boleta\n`;
       if (comentario) texto += `*Comentario:* ${comentario}\n`;
       texto += `────────────────────\n*Detalle de productos:*\n`;
 
@@ -1189,7 +1197,7 @@
 
     function verPreviewWhatsApp() {
       if (!formularioCompleto()) {
-        alert("Revisa que tu teléfono tenga 9 dígitos (ej: 997469789) y, si elegiste despacho o factura, tu dirección y RUT válido.");
+        alert("Revisa que tu teléfono tenga 9 dígitos (ej: 997769119) y, si elegiste despacho o factura, tu dirección y RUT válido.");
         return;
       }
       const box = document.getElementById("preview-wsp");
@@ -1199,7 +1207,7 @@
 
     function enviarWhatsApp() {
       if (!formularioCompleto()) return;
-      window.open(`https://wa.me/${ 56981544333}?text=${encodeURIComponent(armarMensajeWhatsApp())}`, "_blank");
+      window.open(`https://wa.me/${TELEFONO_CONTACTO}?text=${encodeURIComponent(armarMensajeWhatsApp())}`, "_blank");
     }
 
     cargarDatosCliente();
