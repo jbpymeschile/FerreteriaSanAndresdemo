@@ -571,15 +571,40 @@
 
   <!-- MODAL COTIZAR MEDIDA -->
   <div class="modal" id="modal-medida">
-    <div class="ticket" style="max-width:360px;">
+    <div class="ticket" style="max-width:380px;">
       <div class="ticket-header">
         <div style="font-size:0.75rem; color:#6B7280; font-weight:700;">COTIZACIÓN A MEDIDA</div>
         <div class="codigo-pedido" style="font-size:1.05rem;" id="medida-titulo">Producto</div>
       </div>
-      <p style="font-size:0.82rem; color:#374151; margin-bottom:10px;">
-        Indica el <strong>diámetro, largo o ancho</strong> que necesitas (ej. 6 pulgadas, 1,20 m):
-      </p>
-      <input type="text" class="campo" id="input-medida" placeholder="Ej: 6 pulgadas / 1,20 m" onkeyup="if(event.key==='Enter') confirmarMedida()">
+
+      <div style="font-size:0.8rem; font-weight:700; color:#374151; margin-bottom:6px;">Elige una medida rápida:</div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px;">
+        <button type="button" class="cat-btn" onclick="seleccionarMedidaRapida('4', this)">4"</button>
+        <button type="button" class="cat-btn" onclick="seleccionarMedidaRapida('5', this)">5"</button>
+        <button type="button" class="cat-btn" onclick="seleccionarMedidaRapida('6', this)">6"</button>
+        <button type="button" class="cat-btn" onclick="seleccionarMedidaRapida('7', this)">7"</button>
+        <button type="button" class="cat-btn" onclick="seleccionarMedidaRapida('8', this)">8"</button>
+        <button type="button" class="cat-btn" onclick="seleccionarOtraMedida(this)">Otra</button>
+      </div>
+
+      <div style="display:flex; gap:6px; margin-bottom:8px;">
+        <input type="text" class="campo" id="input-medida" placeholder="Ej: 6 o 1,20" style="margin-bottom:0; flex:1;" onkeyup="if(event.key==='Enter') confirmarMedida()">
+        <select class="campo" id="input-unidad" style="margin-bottom:0; width:125px;">
+          <option value="pulgadas">pulgadas</option>
+          <option value="mm">mm</option>
+          <option value="cm">cm</option>
+        </select>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; font-size:0.85rem; font-weight:700; color:var(--secundario);">
+        <span>Cantidad:</span>
+        <div class="qty-editor">
+          <button type="button" class="qty-btn" onclick="cambiarCantModal(-1)">−</button>
+          <input class="qty-input" id="input-medida-cant" type="number" min="1" value="1">
+          <button type="button" class="qty-btn" onclick="cambiarCantModal(1)">+</button>
+        </div>
+      </div>
+
       <div style="font-size:0.75rem; color:#6B7280; margin-bottom:10px;">
         *Plazo de fabricación: <strong>se confirma por WhatsApp</strong>.
       </div>
@@ -599,7 +624,7 @@
       </div>
 
       <input type="text" class="campo" id="cliente-nombre" placeholder="Nombre o empresa" oninput="guardarDatosCliente()">
-      <input type="tel" class="campo" id="cliente-telefono" placeholder="Teléfono de contacto (obligatorio)" oninput="guardarDatosCliente(); actualizarEstadoBotonWsp();">
+      <input type="tel" class="campo" id="cliente-telefono" placeholder="Teléfono 9 dígitos ej: 997769119 (obligatorio)" oninput="guardarDatosCliente(); actualizarEstadoBotonWsp();">
 
       <select class="campo" id="cliente-entrega" onchange="toggleDireccion(); guardarDatosCliente(); actualizarEstadoBotonWsp();">
         <option value="Retiro en tienda">Retiro en tienda</option>
@@ -612,7 +637,7 @@
         <input type="checkbox" id="cliente-factura" onchange="toggleFactura(); guardarDatosCliente(); actualizarEstadoBotonWsp();">
         Necesito factura
       </label>
-      <input type="text" class="campo" id="cliente-rut" placeholder="RUT para factura (obligatorio)" style="display:none;" oninput="guardarDatosCliente(); actualizarEstadoBotonWsp();">
+      <input type="text" class="campo" id="cliente-rut" placeholder="RUT válido para factura ej: 12345678-5 (obligatorio)" style="display:none;" oninput="guardarDatosCliente(); actualizarEstadoBotonWsp();">
 
       <textarea class="campo" id="cliente-comentario" placeholder="Comentario opcional" oninput="guardarDatosCliente()"></textarea>
 
@@ -635,7 +660,7 @@
   <script>
     const TELEFONO_CONTACTO = "56994189308";
     const PIN_DUENO = "2026";
-    // Fecha real de la última actualización de precios
+    // Fecha fija para la demo (cámbiala solo cuando actualices precios)
     const FECHA_ACTUALIZACION = "18-12-2026";
     let NOMBRE_TIENDA = "Ferretería San Andrés";
     let PREFIJO_TICKET = "FSA";
@@ -746,6 +771,36 @@
       return PREFIJO_TICKET + "-" + rand;
     }
 
+    function limpiarRut(rut) {
+      return rut.replace(/[^0-9kK]/g, "").toUpperCase();
+    }
+
+    function validarRutChileno(rut) {
+      const limpio = limpiarRut(rut);
+      if (limpio.length < 8 || limpio.length > 9) return false;
+      const cuerpo = limpio.slice(0, -1);
+      const dv = limpio.slice(-1);
+      let suma = 0, multiplo = 2;
+      for (let i = cuerpo.length - 1; i >= 0; i--) {
+        suma += multiplo * parseInt(cuerpo.charAt(i), 10);
+        multiplo = multiplo < 7 ? multiplo + 1 : 2;
+      }
+      const dvEsperado = 11 - (suma % 11);
+      const dvCalculado = dvEsperado === 11 ? "0" : (dvEsperado === 10 ? "K" : dvEsperado.toString());
+      return dv === dvCalculado;
+    }
+
+    function formatearTelefonoChileno(tel) {
+      const digitos = tel.replace(/\D/g, "");
+      if (digitos.length === 9 && digitos.startsWith("9")) {
+        return `+56 9 ${digitos.slice(1, 5)} ${digitos.slice(5)}`;
+      }
+      if (digitos.length === 11 && digitos.startsWith("569")) {
+        return `+56 9 ${digitos.slice(3, 7)} ${digitos.slice(7)}`;
+      }
+      return null;
+    }
+
     function solicitarAccesoDueno() {
       if (modoDueno) {
         modoDueno = false;
@@ -794,15 +849,15 @@
     }
 
     function formularioCompleto() {
-      const telefono = document.getElementById("cliente-telefono").value.trim();
+      const telFormateado = formatearTelefonoChileno(document.getElementById("cliente-telefono").value.trim());
       const esDespacho = document.getElementById("cliente-entrega").value.includes("Despacho");
       const direccion = document.getElementById("cliente-direccion").value.trim();
       const quiereFactura = document.getElementById("cliente-factura").checked;
       const rut = document.getElementById("cliente-rut").value.trim();
 
-      if (!telefono) return false;
+      if (!telFormateado) return false;
       if (esDespacho && !direccion) return false;
-      if (quiereFactura && !rut) return false;
+      if (quiereFactura && !validarRutChileno(rut)) return false;
       return true;
     }
 
@@ -934,14 +989,35 @@
       }
     }
 
+    function seleccionarMedidaRapida(valor, btn) {
+      document.querySelectorAll("#modal-medida .cat-btn").forEach(b => b.classList.remove("activa"));
+      btn.classList.add("activa");
+      document.getElementById("input-medida").value = valor;
+      document.getElementById("input-unidad").value = "pulgadas";
+    }
+
+    function seleccionarOtraMedida(btn) {
+      document.querySelectorAll("#modal-medida .cat-btn").forEach(b => b.classList.remove("activa"));
+      btn.classList.add("activa");
+      document.getElementById("input-medida").value = "";
+      document.getElementById("input-medida").focus();
+    }
+
+    function cambiarCantModal(delta) {
+      const inp = document.getElementById("input-medida-cant");
+      inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + delta);
+    }
+
     function abrirModalMedida(sku) {
       const prod = inventario.find(p => p.sku === sku);
       if (!prod) return;
       skuMedidaActual = sku;
       document.getElementById("medida-titulo").innerText = prod.nombre;
       document.getElementById("input-medida").value = "";
+      document.getElementById("input-unidad").value = "pulgadas";
+      document.getElementById("input-medida-cant").value = "1";
+      document.querySelectorAll("#modal-medida .cat-btn").forEach(b => b.classList.remove("activa"));
       document.getElementById("modal-medida").style.display = "block";
-      setTimeout(() => document.getElementById("input-medida").focus(), 100);
     }
 
     function cerrarModalMedida() {
@@ -949,23 +1025,29 @@
     }
 
     function confirmarMedida() {
-      const medidaTexto = document.getElementById("input-medida").value.trim();
-      if (!medidaTexto) {
-        alert("Escribe el diámetro, largo o ancho que necesitas.");
+      const valor = document.getElementById("input-medida").value.trim();
+      const unidad = document.getElementById("input-unidad").value;
+      const cant = Math.max(1, parseInt(document.getElementById("input-medida-cant").value, 10) || 1);
+
+      if (!valor || !/\d/.test(valor)) {
+        alert("Ingresa una medida válida que incluya al menos un número (ej: 6, 1,20 o 150).");
+        document.getElementById("input-medida").focus();
         return;
       }
+
+      const medidaCompleta = `${valor} ${unidad}`;
       const prod = inventario.find(p => p.sku === skuMedidaActual);
-      const idUnico = prod.sku + "_" + medidaTexto.replace(/\s+/g, "-").toUpperCase();
+      const idUnico = prod.sku + "_" + medidaCompleta.replace(/\s+/g, "-").toUpperCase();
       const existente = carrito.find(c => c.sku === idUnico);
 
       if (existente) {
-        existente.cantidad++;
+        existente.cantidad += cant;
       } else {
         carrito.push({
           ...prod,
           sku: idUnico,
-          medida: `Medida solicitada: ${medidaTexto} • Plazo: se confirma por WhatsApp`,
-          cantidad: 1,
+          medida: medidaCompleta,
+          cantidad: cant,
           precio: 0
         });
       }
@@ -1025,7 +1107,7 @@
             <div class="linea-top">
               <div style="flex:1;">
                 <strong>[${i.sku}] ${i.nombre}</strong>
-                <div style="font-size:0.75rem; color:#6B7280;">${i.medida} • ${i.precio > 0 ? "$" + i.precio.toLocaleString("es-CL") + " c/u" : "Por cotizar"}</div>
+                <div style="font-size:0.75rem; color:#6B7280;">${i.medida} • ${i.precio > 0 ? "$" + i.precio.toLocaleString("es-CL") + " c/u" : "POR COTIZAR"}</div>
               </div>
               <button class="btn-quitar" onclick="eliminarDelTicket('${i.sku}')" title="Quitar producto">✕</button>
             </div>
@@ -1035,13 +1117,15 @@
                 <input class="qty-input" type="number" min="1" value="${i.cantidad}" onchange="fijarCantidadTicket('${i.sku}', this.value)">
                 <button class="qty-btn" onclick="cambiarCantidadTicket('${i.sku}', 1)">+</button>
               </div>
-              <div style="font-weight:800; color:var(--secundario);">${i.precio > 0 ? "$" + sub.toLocaleString("es-CL") : "Por cotizar"}</div>
+              <div style="font-weight:800; color:var(--secundario);">${i.precio > 0 ? "$" + sub.toLocaleString("es-CL") : "POR COTIZAR"}</div>
             </div>
           </div>
         `;
       });
 
-      document.getElementById("ticket-total").innerText = "$" + total.toLocaleString("es-CL");
+      const hayPorCotizar = carrito.some(i => i.precio === 0);
+      document.getElementById("ticket-total").innerText =
+        "$" + total.toLocaleString("es-CL") + (hayPorCotizar ? " + ítems por cotizar" : "");
     }
 
     function abrirComprobante() {
@@ -1065,7 +1149,7 @@
 
     function armarMensajeWhatsApp() {
       const nombre = document.getElementById("cliente-nombre").value.trim() || "Cliente";
-      const telefono = document.getElementById("cliente-telefono").value.trim();
+      const telFormateado = formatearTelefonoChileno(document.getElementById("cliente-telefono").value.trim());
       const entrega = document.getElementById("cliente-entrega").value;
       const esDespacho = entrega.includes("Despacho");
       const direccion = document.getElementById("cliente-direccion").value.trim();
@@ -1079,7 +1163,7 @@
       texto += `Precios actualizados: ${FECHA_ACTUALIZACION}\n`;
       texto += `────────────────────\n`;
       texto += `*Cliente:* ${nombre}\n`;
-      texto += `*Teléfono:* ${telefono}\n`;
+      texto += `*Teléfono:* ${telFormateado}\n`;
       texto += `*Modalidad:* ${entrega}\n`;
       if (esDespacho) texto += `*Dirección/Sector:* ${direccion}\n`;
       texto += quiereFactura ? `*Documento:* Factura (RUT: ${rut})\n` : `*Documento:* Boleta\n`;
@@ -1093,11 +1177,11 @@
           texto += `• ${i.cantidad}x ${i.nombre} (${i.medida}) [${i.sku}] — $${sub.toLocaleString("es-CL")}\n`;
         } else {
           hayPorCotizar = true;
-          texto += `• ${i.cantidad}x ${i.nombre} (${i.medida}) [${i.sku}] — Por cotizar\n`;
+          texto += `• ${i.cantidad}x ${i.nombre} — ${i.medida} — POR COTIZAR\n`;
         }
       });
 
-      texto += `────────────────────\n*TOTAL REFERENCIAL: $${total.toLocaleString("es-CL")}*`;
+      texto += `────────────────────\n*TOTAL REFERENCIAL: $${total.toLocaleString("es-CL")}${hayPorCotizar ? " + ítems por cotizar" : ""}*`;
       texto += `\n*Nota:* Pedido por confirmar disponibilidad.`;
       if (hayPorCotizar) texto += ` Incluye ítems por cotizar (plazo de fabricación se confirma por WhatsApp).`;
       return texto;
@@ -1105,7 +1189,7 @@
 
     function verPreviewWhatsApp() {
       if (!formularioCompleto()) {
-        alert("Completa tu teléfono y, si elegiste despacho o factura, tu dirección y RUT.");
+        alert("Revisa que tu teléfono tenga 9 dígitos (ej: 997769119) y, si elegiste despacho o factura, tu dirección y RUT válido.");
         return;
       }
       const box = document.getElementById("preview-wsp");
