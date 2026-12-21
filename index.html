@@ -511,7 +511,7 @@
   </header>
 
   <div class="franja-ubicacion">
-    <a class="franja-ubicacion-inner" id="link-mapa-top" href="https://share.google/hiMvPlTISuiGKRsjR" target="_blank" rel="noopener">
+    <a class="franja-ubicacion-inner" id="link-mapa-top" href="https://maps.app.goo.gl/LBcKv1jCtFnMW8vj6" target="_blank" rel="noopener">
       <span class="pin">
         <img src="img/ubicacion.png" alt="Ubicación" class="icono-pin">
         Retiro en local o despacho • <u>Cómo llegar</u>
@@ -537,7 +537,7 @@
       <h2>Información del Local</h2>
       <p><strong>Horario:</strong> Lunes a Viernes 09:00 a 19:00 hrs | Sábados y Domingo 09:00 a 18:00 hrs.</p>
       <p><strong>Logística:</strong> Estacionamiento frente al local para cargar materiales. Despacho disponible en la zona.</p>
-      <a class="btn-mapa" id="link-mapa-bottom" href="https://share.google/hiMvPlTISuiGKRsjR" target="_blank" rel="noopener">Cómo llegar (Abrir en Google Maps)</a>
+      <a class="btn-mapa" id="link-mapa-bottom" href="https://maps.app.goo.gl/LBcKv1jCtFnMW8vj6" target="_blank" rel="noopener">Cómo llegar (Abrir en Google Maps)</a>
     </div>
     <div class="footer-jb">
       Catálogo digital por <a href="https://wa.me/56997769119?text=Hola%20JB%20Pymes%20Chile!%20Vi%20el%20cat%C3%A1logo%20y%20me%20interesa%20uno%20para%20mi%20local." target="_blank" rel="noopener">JB Pymes Chile</a>
@@ -809,6 +809,33 @@
       return null;
     }
 
+    // --- MANEJO DEL BOTÓN/GESTO "ATRÁS" DEL CELULAR ---
+    function modalAbierto() {
+      if (document.getElementById("modal-ticket").style.display === "block") return "modal-ticket";
+      if (document.getElementById("modal-medida").style.display === "block") return "modal-medida";
+      if (document.getElementById("modal-pin").style.display === "block") return "modal-pin";
+      return null;
+    }
+
+    function registrarEstadoModal(idModal) {
+      history.pushState({ modal: idModal }, "");
+    }
+
+    function cerrarDesdeUI(idModal) {
+      if (history.state && history.state.modal === idModal) {
+        history.back();
+      } else {
+        document.getElementById(idModal).style.display = "none";
+      }
+    }
+
+    window.addEventListener("popstate", () => {
+      const abierto = modalAbierto();
+      if (abierto) {
+        document.getElementById(abierto).style.display = "none";
+      }
+    });
+
     function solicitarAccesoDueno() {
       if (modoDueno) {
         modoDueno = false;
@@ -821,6 +848,7 @@
       document.getElementById("input-pin").value = "";
       document.getElementById("pin-error").style.display = "none";
       document.getElementById("modal-pin").style.display = "block";
+      registrarEstadoModal("modal-pin");
       setTimeout(() => document.getElementById("input-pin").focus(), 100);
     }
 
@@ -838,7 +866,7 @@
     }
 
     function cerrarModalPin() {
-      document.getElementById("modal-pin").style.display = "none";
+      cerrarDesdeUI("modal-pin");
     }
 
     function cambiarStock(sku, delta) {
@@ -1026,10 +1054,11 @@
       document.getElementById("input-medida-cant").value = "1";
       document.querySelectorAll("#modal-medida .cat-btn").forEach(b => b.classList.remove("activa"));
       document.getElementById("modal-medida").style.display = "block";
+      registrarEstadoModal("modal-medida");
     }
 
     function cerrarModalMedida() {
-      document.getElementById("modal-medida").style.display = "none";
+      cerrarDesdeUI("modal-medida");
     }
 
     function confirmarMedida() {
@@ -1149,10 +1178,11 @@
       dibujarListaTicket();
       actualizarEstadoBotonWsp();
       document.getElementById("modal-ticket").style.display = "block";
+      registrarEstadoModal("modal-ticket");
     }
 
     function cerrarComprobante() {
-      document.getElementById("modal-ticket").style.display = "none";
+      cerrarDesdeUI("modal-ticket");
     }
 
     function armarMensajeWhatsApp() {
@@ -1207,7 +1237,7 @@
 
     function enviarWhatsApp() {
       if (!formularioCompleto()) return;
-      window.open(`https://wa.me/${56981544333}?text=${encodeURIComponent(armarMensajeWhatsApp())}`, "_blank");
+      window.open(`https://wa.me/${TELEFONO_CONTACTO}?text=${encodeURIComponent(armarMensajeWhatsApp())}`, "_blank");
     }
 
     cargarDatosCliente();
